@@ -8,6 +8,8 @@ GitHub Pages sur la branche `main`, dossier racine, à l'adresse
 
 Commencer par `memory/HANDOFF.md` (état, décisions, tâches, automatisations du site). Mémoire globale commune : `~/.claude/global-memory/` (source `claude-studio/global-memory/`). Commandes : `/resume`, `/handoff`, `/memory-update`, `/automation-status`, `/automation-resume`. Dépôt public : rien de personnel ni de secret dans `memory/`.
 
+@~/.claude/global-memory/TOKENS.md
+
 ## Architecture
 
 Site multi-fichiers sans framework ni étape de compilation : ce qui est dans le
