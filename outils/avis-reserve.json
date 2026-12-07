@@ -196,6 +196,27 @@
       "local_guide": false,
       "review_id": "AbFvOqnfTC5swxH8TxWcNjvzyTdVlEuWmiYXjuV5uciOltwb5J2S9IbPo0oXB8paMEv-_gfrHfe3",
       "date": "2026-11-14"
+    },
+    {
+      "auteur": "David C.",
+      "texte": "Excellent Ceviche Péruvien",
+      "local_guide": false,
+      "review_id": "AbFvOqnQLK9VCwSfo6I4LdMZKTueA2jeLdFrDPGG6FzIsUUOZn-CDIS77yVAIaqUjXQ5Wh3CjzaY",
+      "date": "2026-12-03"
+    },
+    {
+      "auteur": "Zarlak L.",
+      "texte": "Un service est agréable et une cuisine franchement bonne, je recommande !",
+      "local_guide": false,
+      "review_id": "AbFvOqkEgp6u0noMj3iDFaX6QgD6EcpUp6PXizhVW03JmU6_GsDFbhVGwGhcQTiRsPzWol61WCaz5g",
+      "date": "2026-12-04"
+    },
+    {
+      "auteur": "Penelope",
+      "texte": "Salle très originale, dépaysement au niveau culinaire et guacamole exceptionnel.",
+      "local_guide": false,
+      "review_id": "AbFvOqlO683DArIl-0WbZ_FxLC1UveacXAGJMvMzbx7BpLaaGamk6AsQNhn8kuUs0r3EFXavAbClXQ",
+      "date": "2026-12-04"
     }
   ]
 }

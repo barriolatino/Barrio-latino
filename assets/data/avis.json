@@ -5,33 +5,33 @@
   "lien_tous_les_avis": "https://maps.app.goo.gl/Qasq3LsifsPPeCmY7",
   "avis": [
     {
-      "auteur": "Maxime T.",
+      "auteur": "Stef R.",
       "etoiles": 5,
-      "texte": "Les Nachotes c’était une tuerie, je pense je reviendrais ici juste pour manger ça honnêtement.",
+      "texte": "Le meilleur Pisco Sour que j’ai goûté, un ceviche absolument délicieux et des tacos excellents.",
+      "local_guide": true
+    },
+    {
+      "auteur": "Meera P.",
+      "etoiles": 5,
+      "texte": "L’accueil est irréprochable, les plats sont excellents et les cocktails sont à tomber !",
+      "local_guide": true
+    },
+    {
+      "auteur": "Estelle",
+      "etoiles": 5,
+      "texte": "L’équipe du restaurant est très chaleureuse, le cadre très agréable.",
       "local_guide": false
     },
     {
-      "auteur": "Katia E.",
+      "auteur": "Pierre M.",
       "etoiles": 5,
-      "texte": "Absolument parfait, ceviche comme au Pérou, l’ambiance au top et le service parfait",
+      "texte": "Vous arrivez dans un endroit coloré qui vous transporte sur un autre continent.",
       "local_guide": false
     },
     {
-      "auteur": "Alex M.",
+      "auteur": "Tony C.",
       "etoiles": 5,
-      "texte": "Une nourriture excellente, une ambiance typique et un patron généreux.",
-      "local_guide": false
-    },
-    {
-      "auteur": "Michael J.",
-      "etoiles": 5,
-      "texte": "Expérience au top, personnel motivé, agréable et à l’écoute",
-      "local_guide": false
-    },
-    {
-      "auteur": "Christophe M.",
-      "etoiles": 5,
-      "texte": "Une très belle invitation à un voyage culinaire en Amérique du Sud.",
+      "texte": "Des prix très attractifs, une qualité de service, et de cuisine qui donne envie d’y retourner chaque week-end !",
       "local_guide": false
     }
   ]
