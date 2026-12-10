@@ -10,6 +10,8 @@
   var EMAIL = 'barriolatino.contact@gmail.com';
   /* Copie des réservations vers Gmail (Formspree), lue par Claude pour l'agenda. Vide = désactivé. */
   var FORMSPREE = 'xkjjljal';
+  /* Demandes de réservation déposées dans Barrio Latino OS (statut « Demandée »). Vide = désactivé. */
+  var OS_RESA = 'https://barrio-latino-os.netlify.app/api/reservations';
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -796,6 +798,7 @@
         date: labelFr(chosen),
         iso: chosen,
         creneau: slot.getAttribute('data-label'),
+        heure: slot.value,
         tel: phone,
         note: $('#resNote').value.trim()
       };
@@ -827,12 +830,26 @@
       }).catch(function () {});
     }
 
+    /* Même principe : envoi silencieux, jamais bloquant. text/plain évite la requête préalable CORS. */
+    function versOS(r) {
+      if (!OS_RESA || !window.fetch) return;
+      fetch(OS_RESA, {
+        method: 'POST', keepalive: true, mode: 'cors',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({
+          nom: r.nom, telephone: r.tel, date: r.iso, heure: r.heure,
+          personnes: r.personnes, precisions: r.note
+        })
+      }).catch(function () {});
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var r = validate();
       if (!r) return;
       window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message(r)), '_blank', 'noopener');
       copie(r);
+      versOS(r);
       var ok = $('#resDone');
       if (ok) { ok.hidden = false; ok.focus(); }
     });
@@ -841,6 +858,7 @@
       e.preventDefault();
       var r = validate();
       if (!r) return;
+      versOS(r);
       window.location.href = 'mailto:' + EMAIL +
         '?subject=' + encodeURIComponent('Réservation — ' + r.nom + ' — ' + r.date) +
         '&body=' + encodeURIComponent(message(r));
