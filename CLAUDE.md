@@ -95,6 +95,10 @@ tâche planifiée Claude crée alors l'événement dans Google Agenda et range
 l'e-mail sous le libellé « Agenda ». La page des mentions légales décrit ce
 transfert : la mettre à jour si le mécanisme change.
 
+Depuis le 29 décembre 2026 (accord de Clément), chaque demande est aussi déposée
+dans Barrio Latino OS (constante `OS_RESA` de `main.js`, statut « Demandée », double
+envoi ignoré par l'OS). C'est là que les réservations se confirment et se suivent.
+
 ## Carrousel d'avis (rotation hebdomadaire)
 
 `outils/avis-reserve.json` garde des extraits d'avis Google 5 étoiles, copiés
