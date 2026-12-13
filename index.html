@@ -72,6 +72,12 @@
     <div>
       <p class="hero-kicker">Pérou <i aria-hidden="true"></i> Colombie <i aria-hidden="true"></i> Venezuela <i aria-hidden="true"></i> Mexique</p>
       <h1>La cuisine latino-américaine a son <span class="brush" style="--brush:#F5B921"><span>quartier</span></span> à Clermont-Ferrand</h1>
+      <ul class="preuves" aria-label="Ce qu’on dit du Barrio Latino">
+        <li style="--c:var(--sun-deep)"><a href="https://maps.app.goo.gl/Qasq3LsifsPPeCmY7" target="_blank" rel="noopener" data-lien-avis><b><span data-note>4,8</span>/5</b> <span>sur Google, <span data-nb-avis>307</span> avis</span></a></li>
+        <li style="--c:var(--coral-deep)"><a href="https://www.petitfute.com/v4144-clermont-ferrand-63000/c1165-restaurants/c1031-cuisines-du-monde/c1034-cuisine-ameriques-caraibes/1794130-barrio-latino.html" target="_blank" rel="noopener"><b>Recommandé</b> <span>par le Petit Futé 2026</span></a></li>
+        <li style="--c:var(--turquoise-deep)"><a href="https://www.envrai.tv/auvergne/actus/top-5-des-restaurants-d-amerique-du-sud-a-clermont-en-2021" target="_blank" rel="noopener"><b>N°&#8239;1</b> <span>du top 5 Amérique du Sud, En&nbsp;Vrai</span></a></li>
+        <li style="--c:var(--navy)"><a href="#presse"><b><q>Et on a adoré.</q></b> <span>La Montagne</span></a></li>
+      </ul>
       <p class="lead">Ceviche au citron vert, lomo saltado, chicharrón, tacos et pisco sour : Gianella et Clément vous reçoivent au 9 rue du Port, dans une salle où l’on a envie de rester.</p>
 
       <div class="btn-row">
@@ -153,21 +159,42 @@
     </div>
 
     <div class="reveal">
-      <div class="tabs" id="menuTabs" role="tablist" aria-label="Catégories de la carte"></div>
-      <div id="menuPanels"></div>
-
-      <noscript>
-        <p class="lead">La carte complète est affichée par une petite animation JavaScript. Pour la consulter sans JavaScript, appelez-nous au <a href="tel:+33981924025">09 81 92 40 25</a> ou écrivez-nous à <a href="mailto:barriolatino.contact@gmail.com">barriolatino.contact@gmail.com</a>.</p>
-      </noscript>
-      <p class="lead" id="menuFallback" hidden>La carte n’a pas pu être chargée. Appelez-nous au <a href="tel:+33981924025">09 81 92 40 25</a>, nous vous la détaillons avec plaisir.</p>
+      <!-- Carte écrite par outils/carte-statique.py depuis assets/data/menu.json : ne pas modifier à la main. -->
+      <!-- carte:debut -->
+      <div class="tabs" id="menuTabs" role="tablist" aria-label="Catégories de la carte"><button type="button" role="tab" id="tab-entrees" class="tab" aria-controls="panel-entrees" aria-selected="true" tabindex="0">Entrées</button><button type="button" role="tab" id="tab-plats" class="tab" aria-controls="panel-plats" aria-selected="false" tabindex="-1">Plats</button><button type="button" role="tab" id="tab-mexicain" class="tab" aria-controls="panel-mexicain" aria-selected="false" tabindex="-1">Mexicain</button><button type="button" role="tab" id="tab-desserts" class="tab" aria-controls="panel-desserts" aria-selected="false" tabindex="-1">Desserts</button><button type="button" role="tab" id="tab-cocktails" class="tab" aria-controls="panel-cocktails" aria-selected="false" tabindex="-1">Cocktails</button><button type="button" role="tab" id="tab-bieres" class="tab" aria-controls="panel-bieres" aria-selected="false" tabindex="-1">Bières</button><button type="button" role="tab" id="tab-vins" class="tab" aria-controls="panel-vins" aria-selected="false" tabindex="-1">Vins</button><button type="button" role="tab" id="tab-sans-alcool" class="tab" aria-controls="panel-sans-alcool" aria-selected="false" tabindex="-1">Sans alcool</button><button type="button" role="tab" id="tab-cafes" class="tab" aria-controls="panel-cafes" aria-selected="false" tabindex="-1">Cafés</button></div>
+      <div id="menuPanels"><div id="panel-entrees" role="tabpanel" class="menu-panel" aria-labelledby="tab-entrees" tabindex="0" data-galerie=""><div class="menu-panel-head"><h3>Entrées</h3><span>Entradas</span></div><div class="dishes"><article class="dish dish--photo"><h4>Nachotes</h4><button type="button" class="dish-photo" data-full="assets/img/plats/nachotes.jpg" data-alt="Nachotes — Chips de maïs, guacamole, pico de gallo, poulet ou bœuf effiloché et cheddar fondu." aria-label="Agrandir la photo : Nachotes"><picture><source srcset="assets/img/plats/vignettes/nachotes.webp" type="image/webp"><img src="assets/img/plats/vignettes/nachotes.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">10 €</span><p>Chips de maïs, guacamole, pico de gallo, poulet ou bœuf effiloché et cheddar fondu.</p></article><article class="dish dish--photo"><h4>Ceviche</h4><button type="button" class="dish-photo" data-full="assets/img/plats/ceviche.jpg" data-alt="Ceviche — Poisson mariné au citron vert, sauce leche de tigre, oignons et camote." aria-label="Agrandir la photo : Ceviche"><picture><source srcset="assets/img/plats/vignettes/ceviche.webp" type="image/webp"><img src="assets/img/plats/vignettes/ceviche.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">14 €</span><p>Poisson mariné au citron vert, sauce leche de tigre, oignons et camote.</p></article><article class="dish dish--photo"><h4>Empanadas</h4><button type="button" class="dish-photo" data-full="assets/img/plats/empanadas.jpg" data-alt="Empanadas — Chausson à la viande effilochée." aria-label="Agrandir la photo : Empanadas"><picture><source srcset="assets/img/plats/vignettes/empanadas.webp" type="image/webp"><img src="assets/img/plats/vignettes/empanadas.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">7 €</span><p>Chausson à la viande effilochée.</p></article><article class="dish dish--photo"><h4>Tequeños</h4><button type="button" class="dish-photo" data-full="assets/img/plats/tequenos.jpg" data-alt="Tequeños — Bâtonnets de fromage accompagnés de guacamole." aria-label="Agrandir la photo : Tequeños"><picture><source srcset="assets/img/plats/vignettes/tequenos.webp" type="image/webp"><img src="assets/img/plats/vignettes/tequenos.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">7 €</span><p>Bâtonnets de fromage accompagnés de guacamole.</p></article><article class="dish dish--photo"><h4>Patacones Reina</h4><button type="button" class="dish-photo" data-full="assets/img/plats/patacones-reina.jpg" data-alt="Patacones Reina — Bananes plantains, viande effilochée et guacamole." aria-label="Agrandir la photo : Patacones Reina"><picture><source srcset="assets/img/plats/vignettes/patacones-reina.webp" type="image/webp"><img src="assets/img/plats/vignettes/patacones-reina.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">10 €</span><p>Bananes plantains, viande effilochée et guacamole.</p></article></div></div>
+<div id="panel-plats" role="tabpanel" class="menu-panel" aria-labelledby="tab-plats" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Plats</h3><span>Platos de fondo</span></div><div class="dishes"><article class="dish"><h4>Bandeja de la casa</h4><span class="price">20 €</span><p>Porc croustillant, bœuf effiloché, riz, haricots rouges cuisinés et banane plantain.</p></article><article class="dish dish--photo"><h4>Salchipollo</h4><button type="button" class="dish-photo" data-full="assets/img/plats/salchipollo.jpg" data-alt="Salchipollo — Saucisse fumée, poulet croustillant, frites et salade sauce Gigi." aria-label="Agrandir la photo : Salchipollo"><picture><source srcset="assets/img/plats/vignettes/salchipollo.webp" type="image/webp"><img src="assets/img/plats/vignettes/salchipollo.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">14 €</span><p>Saucisse fumée, poulet croustillant, frites et salade sauce Gigi.</p></article><article class="dish dish--photo"><h4>Chicharrón</h4><button type="button" class="dish-photo" data-full="assets/img/plats/chicharron.jpg" data-alt="Chicharrón — Poitrine de porc croustillante, pommes de terre sautées et banane plantain." aria-label="Agrandir la photo : Chicharrón"><picture><source srcset="assets/img/plats/vignettes/chicharron.webp" type="image/webp"><img src="assets/img/plats/vignettes/chicharron.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">15 €</span><p>Poitrine de porc croustillante, pommes de terre sautées et banane plantain.</p></article><article class="dish dish--photo"><h4>Lomo Saltado</h4><button type="button" class="dish-photo" data-full="assets/img/plats/lomo-saltado.jpg" data-alt="Lomo Saltado — Bœuf sauté aux oignons, tomates et sauce soja, accompagné de pommes de terre sautées et de riz." aria-label="Agrandir la photo : Lomo Saltado"><picture><source srcset="assets/img/plats/vignettes/lomo-saltado.webp" type="image/webp"><img src="assets/img/plats/vignettes/lomo-saltado.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">18 €</span><p>Bœuf sauté aux oignons, tomates et sauce soja, accompagné de pommes de terre sautées et de riz.</p></article><article class="dish dish--photo"><h4>Plato Vegetariano<span class="tag-vege">Végétarien</span></h4><button type="button" class="dish-photo" data-full="assets/img/plats/plato-vegetariano.jpg" data-alt="Plato Vegetariano — Haricots rouges cuisinés, riz, bananes plantains, totopos et guacamole." aria-label="Agrandir la photo : Plato Vegetariano"><picture><source srcset="assets/img/plats/vignettes/plato-vegetariano.webp" type="image/webp"><img src="assets/img/plats/vignettes/plato-vegetariano.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">12 €</span><p>Haricots rouges cuisinés, riz, bananes plantains, totopos et guacamole.</p></article></div></div>
+<div id="panel-mexicain" role="tabpanel" class="menu-panel" aria-labelledby="tab-mexicain" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Mexicain</h3><span>Platos mexicanos</span></div><div class="dishes"><article class="dish dish--photo"><h4>Tacos mexicains x3</h4><button type="button" class="dish-photo" data-full="assets/img/plats/tacos-mexicains.jpg" data-alt="Tacos mexicains x3 — Galette de maïs, guacamole, pico de gallo. Au choix : poulet et/ou bœuf." aria-label="Agrandir la photo : Tacos mexicains x3"><picture><source srcset="assets/img/plats/vignettes/tacos-mexicains.webp" type="image/webp"><img src="assets/img/plats/vignettes/tacos-mexicains.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">14 €</span><p>Galette de maïs, guacamole, pico de gallo. Au choix : poulet et/ou bœuf.</p></article><article class="dish dish--photo"><h4>Quesadillas</h4><button type="button" class="dish-photo" data-full="assets/img/plats/quesadillas.jpg" data-alt="Quesadillas — Galette de blé, effiloché de poulet et cheddar fondu." aria-label="Agrandir la photo : Quesadillas"><picture><source srcset="assets/img/plats/vignettes/quesadillas.webp" type="image/webp"><img src="assets/img/plats/vignettes/quesadillas.jpg" width="232" height="174" alt="" loading="lazy" decoding="async"></picture></button><span class="price">9 €</span><p>Galette de blé, effiloché de poulet et cheddar fondu.</p></article></div></div>
+<div id="panel-desserts" role="tabpanel" class="menu-panel" aria-labelledby="tab-desserts" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Desserts</h3><span>Postres</span></div><div class="dishes"><article class="dish"><h4>Tres Leches<span class="tag-vege">Végétarien</span></h4><span class="price">7 €</span><p>Gâteau aux trois laits recouvert de chantilly.</p></article><article class="dish"><h4>Torta de Chocolate<span class="tag-vege">Végétarien</span></h4><span class="price">7 €</span><p>Gâteau au chocolat recouvert de la ganache de Gigi.</p></article><article class="dish"><h4>Cheesecake de Maracuya<span class="tag-vege">Végétarien</span></h4><span class="price">7 €</span><p>Servi avec un coulis aux fruits de la passion.</p></article></div></div>
+<div id="panel-cocktails" role="tabpanel" class="menu-panel" aria-labelledby="tab-cocktails" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Cocktails</h3><span>Cócteles</span><span class="menu-note">Cocktails sans alcool : 7 € · Digestif : 6 €</span></div><div class="dishes"><article class="dish"><h4>Pisco Sour</h4><span class="price">9 €</span><p>Le classique péruvien : pisco, citron vert, sirop de sucre et blanc d’œuf.</p></article><article class="dish"><h4>Margarita</h4><span class="price">9 €</span><p>Tequila, sirop de sucre et jus de citron vert.</p></article><article class="dish"><h4>Piña Colada</h4><span class="price">9 €</span><p>Rhum, ananas et crème de coco.</p></article><article class="dish"><h4>Mojito</h4><span class="price">9 €</span><p>Rhum, menthe fraîche, citron vert et eau gazeuse.</p></article><article class="dish"><h4>Cuba Libre</h4><span class="price">9 €</span><p>Rhum, cola et citron vert.</p></article><article class="dish"><h4>Chilcano</h4><span class="price">9 €</span><p>Pisco, ginger ale et citron vert.</p></article></div></div>
+<div id="panel-bieres" role="tabpanel" class="menu-panel" aria-labelledby="tab-bieres" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Bières</h3><span>Cervezas</span></div><div class="dishes"><article class="dish"><h4>Cusqueña</h4><span class="price">7 €</span><p>Pérou.</p></article><article class="dish"><h4>Quilmes</h4><span class="price">6 €</span><p>Argentine.</p></article><article class="dish"><h4>Modelo</h4><span class="price">6 €</span><p>Mexique.</p></article><article class="dish"><h4>Club Colombia</h4><span class="price">6 €</span><p>Colombie.</p></article></div></div>
+<div id="panel-vins" role="tabpanel" class="menu-panel" aria-labelledby="tab-vins" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Vins</h3><span>Vinos</span><span class="menu-note">22 € la bouteille</span></div><div class="dishes"><article class="dish"><h4>Gato Negro</h4><span class="price">22 €</span><p>Chili. La bouteille.</p></article><article class="dish"><h4>Bar Argentino</h4><span class="price">22 €</span><p>Argentine. La bouteille.</p></article></div></div>
+<div id="panel-sans-alcool" role="tabpanel" class="menu-panel" aria-labelledby="tab-sans-alcool" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Sans alcool</h3><span>Bebidas sin alcohol</span></div><div class="dishes"><article class="dish"><h4>Pony Malta</h4><span class="price">4 €</span><p>Boisson maltée colombienne.</p></article><article class="dish"><h4>Inca Kola</h4><span class="price">4 €</span><p>Le soda emblématique du Pérou.</p></article><article class="dish"><h4>Coca-Cola</h4><span class="price">3 €</span></article><article class="dish"><h4>Limonada Frozen</h4><span class="price">5 €</span><p>Citronnade glacée.</p></article><article class="dish"><h4>Jus naturels</h4><span class="price">5 €</span><p>Selon les fruits du moment.</p></article></div></div>
+<div id="panel-cafes" role="tabpanel" class="menu-panel" aria-labelledby="tab-cafes" tabindex="0" data-galerie="" hidden><div class="menu-panel-head"><h3>Cafés</h3><span>Cafés</span></div><div class="dishes"><article class="dish"><h4>Expresso</h4><span class="price">2 €</span></article><article class="dish"><h4>Double expresso</h4><span class="price">2,50 €</span></article><article class="dish"><h4>Café allongé</h4><span class="price">3 €</span></article><article class="dish"><h4>Thé</h4><span class="price">3 €</span></article></div></div></div>
+      <!-- carte:fin -->
 
       <div class="menu-foot">
         <div>
           <p id="menuMention">Prix TTC. Carte susceptible d’évoluer selon les saisons.</p>
           <p>Allergènes&nbsp;: <a href="assets/docs/tableau-allergenes.pdf" target="_blank" rel="noopener">tableau plat par plat</a> et <a href="assets/docs/affiche-allergenes.pdf" target="_blank" rel="noopener">les 14&nbsp;allergènes</a> (PDF).</p>
         </div>
-        <div class="btn-row">
-          <a class="btn btn--turquoise" id="uberLink" href="#" target="_blank" rel="noopener" hidden>Commander sur Uber Eats</a>
+      </div>
+
+      <div class="emporter" id="emporter">
+        <div>
+          <h3>À emporter, en trois étapes</h3>
+          <ol class="etapes">
+            <li><b>Appelez-nous</b> au <a href="tel:+33981924025">09&nbsp;81&nbsp;92&nbsp;40&nbsp;25</a> pendant les horaires d’ouverture.</li>
+            <li><b>Commandez</b> vos plats parmi ceux de la carte.</li>
+            <li><b>Récupérez</b> votre commande au 9 rue du Port.</li>
+          </ol>
+        </div>
+        <div class="emporter-cta">
+          <p>Vous préférez être livré&#8239;?</p>
+          <a class="btn btn--turquoise" id="uberLink" href="https://www.ubereats.com/fr/store/barrio-latino/BShPgLBYUmCl02zkLB5bPg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h11V7H4.5L2 11.5z"/><path d="M13 12h4.5l3.5 4v0h-8z"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg>
+            Commander sur Uber Eats
+          </a>
           <a class="btn btn--ghost" href="tel:+33981924025">Commander par téléphone</a>
         </div>
       </div>
@@ -630,7 +657,7 @@
         <div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 1 .9 1.6 2.5 1.9 1.6.3 2.5.9 2.5 1.9 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.5-1.2M12 6.2v11.6"/></svg>
           <dt>Prix moyen</dt>
-          <dd>20 à 30 € par personne. Cartes restaurant acceptées.</dd>
+          <dd>20 à 30 € par personne. Espèces, carte bancaire et titres-restaurant.</dd>
         </div>
         <div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -640,7 +667,7 @@
         <div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7.5h3a3 3 0 0 1 0 6h-3"/></svg>
           <dt>Stationnement</dt>
-          <dd>Deux emplacements de stationnement à disposition.</dd>
+          <dd>Parking de la cathédrale, à quelques minutes à pied.</dd>
         </div>
         <div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M11 8.5v5h5l3 6"/><path d="M15.5 14.5a5.5 5.5 0 1 1-5-4"/></svg>
@@ -664,6 +691,54 @@
         </a>
         <a class="btn btn--ghost" href="https://maps.app.goo.gl/Qasq3LsifsPPeCmY7" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================  FAQ  ============================== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2>Avant de venir</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq-item">
+        <summary>Où manger péruvien à Clermont-Ferrand&#8239;?</summary>
+        <p>Au Barrio Latino, 9 rue du Port, dans le centre historique. Gianella, originaire de Lima, y prépare les classiques péruviens comme le ceviche, le lomo saltado et le pisco sour, aux côtés des cuisines colombienne, vénézuélienne et mexicaine.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quels sont les horaires du Barrio Latino&#8239;?</summary>
+        <p>Ouvert du mercredi au samedi, de 12h30 à 14h30 et de 19h00 à 22h00. Fermé dimanche, lundi et mardi. Pendant les fêtes de fin d’année, les horaires changent&nbsp;: ils sont détaillés dans les <a href="#infos">infos pratiques</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Faut-il réserver&#8239;?</summary>
+        <p>C’est recommandé, surtout le vendredi et le samedi soir. Réservation par <a href="#reserver">le formulaire du site</a> (WhatsApp), par téléphone au <a href="tel:+33981924025">09&nbsp;81&nbsp;92&nbsp;40&nbsp;25</a> ou sur Instagram <a href="https://www.instagram.com/barriolatino_fr" target="_blank" rel="noopener">@barriolatino_fr</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Y a-t-il des options végétariennes et sans gluten&#8239;?</summary>
+        <p>Oui&nbsp;: plato vegetariano, quesadillas végétariennes, tequeños, nachotes… Plusieurs plats sont naturellement sans gluten (tacos et empanadas à la farine de maïs, ceviche). Signalez vos allergies à la réservation, on s’adapte. Le détail plat par plat est dans le <a href="assets/docs/tableau-allergenes.pdf" target="_blank" rel="noopener">tableau des allergènes</a> (PDF).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Peut-on privatiser le restaurant ou commander un buffet traiteur&#8239;?</summary>
+        <p>Oui, sur place ou chez vous&nbsp;: buffets d’entrées à partager, plats chauds, desserts et jarres de cocktails (mojito passion, piña colada) pour anniversaires, mariages et soirées d’entreprise. Devis gratuit via <a href="#traiteur">le formulaire</a> ou WhatsApp au <a href="https://wa.me/33763920998" target="_blank" rel="noopener">07&nbsp;63&nbsp;92&nbsp;09&nbsp;98</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Proposez-vous la vente à emporter et la livraison&#8239;?</summary>
+        <p>Oui, <a href="#emporter">à emporter</a> au restaurant (<a href="tel:+33981924025">09&nbsp;81&nbsp;92&nbsp;40&nbsp;25</a>) et en livraison sur <a href="https://www.ubereats.com/fr/store/barrio-latino/BShPgLBYUmCl02zkLB5bPg" target="_blank" rel="noopener">Uber Eats</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Où se garer près du restaurant&#8239;?</summary>
+        <p>Le parking de la cathédrale est à quelques minutes à pied, et le centre historique se parcourt facilement depuis la cathédrale.</p>
+      </details>
+      <details class="faq-item">
+        <summary>La salle est-elle accessible aux personnes à mobilité réduite&#8239;?</summary>
+        <p>La salle, en sous-sol, n’est malheureusement pas accessible aux PMR (dérogation). Appelez-nous avant de venir au <a href="tel:+33981924025">09&nbsp;81&nbsp;92&nbsp;40&nbsp;25</a>, nous chercherons la meilleure solution avec vous.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quels moyens de paiement acceptez-vous&#8239;?</summary>
+        <p>Espèces, cartes bancaires et titres-restaurant.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -715,6 +790,7 @@
           <li><a href="#reserver">Réserver une table</a></li>
           <li><a href="#traiteur">Devis traiteur</a></li>
           <li><a href="#infos">Infos pratiques</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
           <li><a href="https://maps.app.goo.gl/Qasq3LsifsPPeCmY7" target="_blank" rel="noopener">Nous trouver</a></li>
         </ul>
       </div>
@@ -808,6 +884,524 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Où manger péruvien à Clermont-Ferrand ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Au Barrio Latino, 9 rue du Port, dans le centre historique. Gianella, originaire de Lima, y prépare les classiques péruviens comme le ceviche, le lomo saltado et le pisco sour, aux côtés des cuisines colombienne, vénézuélienne et mexicaine."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quels sont les horaires du Barrio Latino ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvert du mercredi au samedi, de 12h30 à 14h30 et de 19h00 à 22h00. Fermé dimanche, lundi et mardi. Pendant les fêtes de fin d’année, les horaires changent : ils sont détaillés dans les infos pratiques."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Faut-il réserver ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "C’est recommandé, surtout le vendredi et le samedi soir. Réservation par le formulaire du site (WhatsApp), par téléphone au 09 81 92 40 25 ou sur Instagram @barriolatino_fr."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Y a-t-il des options végétariennes et sans gluten ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui : plato vegetariano, quesadillas végétariennes, tequeños, nachotes… Plusieurs plats sont naturellement sans gluten (tacos et empanadas à la farine de maïs, ceviche). Signalez vos allergies à la réservation, on s’adapte."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Peut-on privatiser le restaurant ou commander un buffet traiteur ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, sur place ou chez vous : buffets d’entrées à partager, plats chauds, desserts et jarres de cocktails (mojito passion, piña colada) pour anniversaires, mariages et soirées d’entreprise. Devis gratuit via le formulaire ou WhatsApp au 07 63 92 09 98."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Proposez-vous la vente à emporter et la livraison ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, à emporter au restaurant (09 81 92 40 25) et en livraison sur Uber Eats."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Où se garer près du restaurant ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le parking de la cathédrale est à quelques minutes à pied, et le centre historique se parcourt facilement depuis la cathédrale."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "La salle est-elle accessible aux personnes à mobilité réduite ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La salle, en sous-sol, n’est malheureusement pas accessible aux PMR (dérogation). Appelez-nous avant de venir au 09 81 92 40 25, nous chercherons la meilleure solution avec vous."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quels moyens de paiement acceptez-vous ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Espèces, cartes bancaires et titres-restaurant."
+   }
+  }
+ ]
+}
+</script>
+<!-- carte-ld:debut -->
+      <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Menu",
+ "@id": "https://barriolatino.github.io/Barrio-latino/#carte",
+ "name": "La carte du Barrio Latino",
+ "inLanguage": "fr",
+ "url": "https://barriolatino.github.io/Barrio-latino/#carte",
+ "hasMenuSection": [
+  {
+   "@type": "MenuSection",
+   "name": "Entrées",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Nachotes",
+     "description": "Chips de maïs, guacamole, pico de gallo, poulet ou bœuf effiloché et cheddar fondu.",
+     "offers": {
+      "@type": "Offer",
+      "price": "10.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/nachotes.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Ceviche",
+     "description": "Poisson mariné au citron vert, sauce leche de tigre, oignons et camote.",
+     "offers": {
+      "@type": "Offer",
+      "price": "14.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/ceviche.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Empanadas",
+     "description": "Chausson à la viande effilochée.",
+     "offers": {
+      "@type": "Offer",
+      "price": "7.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/empanadas.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Tequeños",
+     "description": "Bâtonnets de fromage accompagnés de guacamole.",
+     "offers": {
+      "@type": "Offer",
+      "price": "7.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/tequenos.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Patacones Reina",
+     "description": "Bananes plantains, viande effilochée et guacamole.",
+     "offers": {
+      "@type": "Offer",
+      "price": "10.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/patacones-reina.jpg"
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Plats",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Bandeja de la casa",
+     "description": "Porc croustillant, bœuf effiloché, riz, haricots rouges cuisinés et banane plantain.",
+     "offers": {
+      "@type": "Offer",
+      "price": "20.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Salchipollo",
+     "description": "Saucisse fumée, poulet croustillant, frites et salade sauce Gigi.",
+     "offers": {
+      "@type": "Offer",
+      "price": "14.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/salchipollo.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Chicharrón",
+     "description": "Poitrine de porc croustillante, pommes de terre sautées et banane plantain.",
+     "offers": {
+      "@type": "Offer",
+      "price": "15.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/chicharron.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Lomo Saltado",
+     "description": "Bœuf sauté aux oignons, tomates et sauce soja, accompagné de pommes de terre sautées et de riz.",
+     "offers": {
+      "@type": "Offer",
+      "price": "18.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/lomo-saltado.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Plato Vegetariano",
+     "description": "Haricots rouges cuisinés, riz, bananes plantains, totopos et guacamole.",
+     "offers": {
+      "@type": "Offer",
+      "price": "12.00",
+      "priceCurrency": "EUR"
+     },
+     "suitableForDiet": "https://schema.org/VegetarianDiet",
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/plato-vegetariano.jpg"
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Mexicain",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Tacos mexicains x3",
+     "description": "Galette de maïs, guacamole, pico de gallo. Au choix : poulet et/ou bœuf.",
+     "offers": {
+      "@type": "Offer",
+      "price": "14.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/tacos-mexicains.jpg"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Quesadillas",
+     "description": "Galette de blé, effiloché de poulet et cheddar fondu.",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR"
+     },
+     "image": "https://barriolatino.github.io/Barrio-latino/assets/img/plats/quesadillas.jpg"
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Desserts",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Tres Leches",
+     "description": "Gâteau aux trois laits recouvert de chantilly.",
+     "offers": {
+      "@type": "Offer",
+      "price": "7.00",
+      "priceCurrency": "EUR"
+     },
+     "suitableForDiet": "https://schema.org/VegetarianDiet"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Torta de Chocolate",
+     "description": "Gâteau au chocolat recouvert de la ganache de Gigi.",
+     "offers": {
+      "@type": "Offer",
+      "price": "7.00",
+      "priceCurrency": "EUR"
+     },
+     "suitableForDiet": "https://schema.org/VegetarianDiet"
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Cheesecake de Maracuya",
+     "description": "Servi avec un coulis aux fruits de la passion.",
+     "offers": {
+      "@type": "Offer",
+      "price": "7.00",
+      "priceCurrency": "EUR"
+     },
+     "suitableForDiet": "https://schema.org/VegetarianDiet"
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Cocktails",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Pisco Sour",
+     "description": "Le classique péruvien : pisco, citron vert, sirop de sucre et blanc d’œuf.",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Margarita",
+     "description": "Tequila, sirop de sucre et jus de citron vert.",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Piña Colada",
+     "description": "Rhum, ananas et crème de coco.",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Mojito",
+     "description": "Rhum, menthe fraîche, citron vert et eau gazeuse.",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Cuba Libre",
+     "description": "Rhum, cola et citron vert.",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Chilcano",
+     "description": "Pisco, ginger ale et citron vert.",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Bières",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Cusqueña",
+     "description": "Pérou.",
+     "offers": {
+      "@type": "Offer",
+      "price": "7.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Quilmes",
+     "description": "Argentine.",
+     "offers": {
+      "@type": "Offer",
+      "price": "6.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Modelo",
+     "description": "Mexique.",
+     "offers": {
+      "@type": "Offer",
+      "price": "6.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Club Colombia",
+     "description": "Colombie.",
+     "offers": {
+      "@type": "Offer",
+      "price": "6.00",
+      "priceCurrency": "EUR"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Vins",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Gato Negro",
+     "description": "Chili. La bouteille.",
+     "offers": {
+      "@type": "Offer",
+      "price": "22.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Bar Argentino",
+     "description": "Argentine. La bouteille.",
+     "offers": {
+      "@type": "Offer",
+      "price": "22.00",
+      "priceCurrency": "EUR"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Sans alcool",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Pony Malta",
+     "description": "Boisson maltée colombienne.",
+     "offers": {
+      "@type": "Offer",
+      "price": "4.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Inca Kola",
+     "description": "Le soda emblématique du Pérou.",
+     "offers": {
+      "@type": "Offer",
+      "price": "4.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Coca-Cola",
+     "offers": {
+      "@type": "Offer",
+      "price": "3.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Limonada Frozen",
+     "description": "Citronnade glacée.",
+     "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Jus naturels",
+     "description": "Selon les fruits du moment.",
+     "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "EUR"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MenuSection",
+   "name": "Cafés",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Expresso",
+     "offers": {
+      "@type": "Offer",
+      "price": "2.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Double expresso",
+     "offers": {
+      "@type": "Offer",
+      "price": "2.50",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Café allongé",
+     "offers": {
+      "@type": "Offer",
+      "price": "3.00",
+      "priceCurrency": "EUR"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Thé",
+     "offers": {
+      "@type": "Offer",
+      "price": "3.00",
+      "priceCurrency": "EUR"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+      <!-- carte-ld:fin -->
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="assets/js/main.js" defer></script>

@@ -24,6 +24,10 @@ dépôt est exactement ce qui est servi.
 - `assets/data/{menu,avis,evenements}.json` : les contenus que le
   propriétaire édite lui-même, chargés en `fetch` au runtime.
 - `outils/optimiser-image.sh` : conversion d'une photo en WebP + JPG.
+- `outils/carte-statique.py` : recopie `menu.json` en dur dans `index.html` (carte + JSON-LD
+  `Menu` + lien Uber Eats) pour les moteurs de recherche. **À relancer après chaque
+  modification de `menu.json`** ; `--verifier` échoue si `index.html` est en retard. Le
+  visiteur voit toujours le JSON : `main.js` redessine la carte au chargement.
 
 ## Contraintes à ne pas casser
 
@@ -47,8 +51,9 @@ dépôt est exactement ce qui est servi.
 - **`[hidden]` est déclaré `!important`** dans `style.css` : plusieurs
   composants portent `display:flex` ou `display:grid`, qui l'emporterait
   sinon et laisserait visible un élément masqué par le JS.
-- **La note et le nombre d'avis Google sont écrits à six endroits** (`avis.json`,
-  deux `data-note`, deux `data-nb-avis`, meta description, og:description,
+- **La note et le nombre d'avis Google sont écrits à plusieurs endroits** (`avis.json`,
+  trois `data-note`, trois `data-nb-avis` — pastille, bandeau sous le titre, section avis —,
+  meta description, og:description,
   JSON-LD `aggregateRating`). Ne jamais les modifier à la main :
   `python3 outils/maj-avis-google.py --note 4.8 --nombre 299`. Une tâche
   planifiée Claude relève la fiche Google chaque jour, lance ce script et
@@ -117,7 +122,8 @@ les deux PDF.
   « Notre histoire » le 16 nov. 2026, remplacée par `salle-mur-rose`, la salle sans personne) ; les desserts et la bandeja n'ont pas de
   photo de carte. Onze plats sur trente-six sont illustrés (tequeños ajoutés le 26 nov. 2026).
 
-Déjà réglés : lien Uber Eats, stationnement, accessibilité (dérogation),
+Déjà réglés : lien Uber Eats, stationnement (parking de la cathédrale ; les deux places
+devant sont des places handicapés, à ne pas annoncer), accessibilité (dérogation),
 identité légale (PELISSIER ARANIBAR, SARL, SIREN 989 353 354, cogérance).
 
 ## Galeries et affichage plein écran
@@ -186,3 +192,11 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
 - Toute écriture publique passe par `src/lib/products.ts` (historique des prix,
   révisions, texte de recherche) puis `revalidateCatalogue()`.
 - Vérifier avant de pousser : `npm run typecheck && npm run lint && npm run test:e2e`.
+
+## Preuves sociales et FAQ (13 déc. 2026)
+
+- Bandeau `.preuves` sous le titre : note Google (`data-note`, suivi par le script), Petit Futé
+  « Recommandé 2026 », N°1 du top 5 Amérique du Sud d'En Vrai (article de juillet 2021) et la
+  citation de La Montagne. Changer un palmarès = vérifier la source avant.
+- Section `#faq` : le texte visible et le JSON-LD `FAQPage` doivent rester identiques (modifier
+  les deux). La réponse sur les horaires renvoie à l'encadré des fêtes au lieu de dates.

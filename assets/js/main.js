@@ -896,7 +896,7 @@
       });
   }
 
-  load('menu.json', renderMenu, '#menuFallback');
+  load('menu.json', renderMenu); /* carte déjà écrite dans index.html : rien à afficher en cas d'échec */
   load('avis.json', renderAvis, '#avisFallback');
   load('evenements.json', renderEvents, '#eventsFallback');
 })();
