@@ -596,8 +596,7 @@
         list.appendChild(el('article', { class: 'card event-card' }, [
           el('p', { class: 'accroche', text: ev.accroche || '' }),
           el('h3', { text: fiesta.titre }),
-          el('p', { class: 'event-date', text: d.charAt(0).toUpperCase() + d.slice(1) + horaire }),
-          el('p', { text: fiesta.description + ' Réservation conseillée.' })
+          el('p', { class: 'event-date', text: d.charAt(0).toUpperCase() + d.slice(1) + horaire })
         ]));
         return;
       }
