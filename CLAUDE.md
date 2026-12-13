@@ -206,4 +206,4 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
 - Section `#faq` : le texte visible et le JSON-LD `FAQPage` doivent rester identiques (modifier
   les deux). La réponse sur les horaires renvoie à l'encadré des fêtes au lieu de dates.
 - Traiteur (13 déc. 2026) : buffet 20 à 30 € par personne, jarre de cocktail 40 € (3 l) ou
-  100 € (8 l). Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.
+  100 € (8 l). Privatisation : 40 à 50 personnes dans la salle, plus à l'extérieur. Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.
