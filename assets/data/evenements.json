@@ -8,19 +8,19 @@
   },
   "recurrents": [
     {
-      "titre": "Fiesta Latina",
+      "titre": "Bachata le mercredi",
       "accroche": "Soirée dansante",
-      "description": "Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste. Le rendez-vous des soirs de fête."
+      "description": "Tous les mercredis soir, viens danser la bachata au Barrio Latino : musique latine, cocktails et bonne humeur."
     },
     {
-      "titre": "Karaoké & happy hour",
+      "titre": "Karaoké et bonne ambiance",
       "accroche": "Soirée détendue",
-      "description": "Le micro passe de table en table et les cocktails sont à prix doux. Venir en bande est vivement conseillé."
+      "description": "Viens avec tes amis ou ta famille pour chanter et faire vibrer le Barrio Latino."
     },
     {
-      "titre": "Día del Amor y la Amistad",
+      "titre": "À venir",
       "accroche": "Soirée spéciale",
-      "description": "La fête colombienne de l’amour et de l’amitié, célébrée comme il se doit : carte spéciale, décor et surprises pour les tables."
+      "description": ""
     }
   ]
 }
