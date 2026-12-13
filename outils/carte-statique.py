@@ -13,7 +13,7 @@ structurées schema.org Menu (marqueurs « carte-ld ») et le lien Uber Eats.
 menu.json reste la seule source : main.js continue de redessiner la carte à
 partir du JSON, donc un visiteur voit toujours la dernière version.
 
-À lancer après chaque modification de menu.json.
+À lancer après chaque modification de menu.json (met aussi à jour en/ et es/).
 """
 import html
 import json
@@ -146,3 +146,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Pages anglaise et espagnole : prix lus dans le même menu.json
+    import subprocess
+    subprocess.run([sys.executable, str(RACINE / "outils/pages-langues.py"), *sys.argv[1:]], check=True)

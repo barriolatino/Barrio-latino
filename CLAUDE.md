@@ -28,6 +28,11 @@ dépôt est exactement ce qui est servi.
   `Menu` + lien Uber Eats) pour les moteurs de recherche. **À relancer après chaque
   modification de `menu.json`** ; `--verifier` échoue si `index.html` est en retard. Le
   visiteur voit toujours le JSON : `main.js` redessine la carte au chargement.
+- `en/index.html`, `es/index.html` : pages courtes pour les touristes, **écrites par
+  `outils/pages-langues.py`** (textes traduits dans le script, prix lus dans `menu.json` ;
+  relancé automatiquement par `carte-statique.py`). Sélecteur FR · EN · ES dans la
+  navigation, `hreflang` réciproques, `sitemap.xml` avec les trois versions. Changer un
+  horaire, la fermeture des fêtes ou un prix traiteur : le faire aussi dans ce script.
 
 ## Contraintes à ne pas casser
 
@@ -200,3 +205,5 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
   citation de La Montagne. Changer un palmarès = vérifier la source avant.
 - Section `#faq` : le texte visible et le JSON-LD `FAQPage` doivent rester identiques (modifier
   les deux). La réponse sur les horaires renvoie à l'encadré des fêtes au lieu de dates.
+- Traiteur (13 déc. 2026) : buffet 20 à 30 € par personne, jarre de cocktail 40 € (3 l) ou
+  100 € (8 l). Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.

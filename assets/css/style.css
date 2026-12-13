@@ -226,6 +226,16 @@ strong{font-weight:700}
 }
 .nav-links a:hover::after,.nav-links a[aria-current="true"]::after{transform:scaleX(1)}
 
+.langues{display:flex;gap:2px;padding:2px;border:1px solid var(--line-strong);border-radius:100px;flex:none}
+.langues a{
+  display:grid;place-items:center;min-width:34px;min-height:34px;border-radius:100px;
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--navy);text-decoration:none;
+}
+.langues a[aria-current="page"]{background:var(--navy);color:#fff}
+@media (hover:hover){ .langues a:not([aria-current]):hover{background:rgba(18,23,58,.06)} }
+.nav-links .langues{display:inline-flex}
+.nav-links .langues a{padding:0}
+.nav-links .langues a::after{content:none}
 .burger{
   display:none;width:46px;height:46px;flex:none;
   border:2px solid var(--line-strong);border-radius:12px;
@@ -638,6 +648,19 @@ strong{font-weight:700}
 /* Sur fond bleu nuit l'ombre portee ne se voit pas : un filet la remplace. */
 .on-navy .shot{border:1px solid rgba(255,255,255,.16);box-shadow:none;background:rgba(255,255,255,.06)}
 
+.tarifs{
+  margin-top:clamp(22px,3vw,30px);padding-top:clamp(18px,2.6vw,24px);
+  border-top:1px solid rgba(255,255,255,.14);
+  display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;
+}
+.tarifs p{margin:0;max-width:52ch;color:var(--on-navy)}
+.tarifs strong{color:var(--yellow)}
+.tarifs ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.tarifs li{
+  padding:.55em 1em;border-radius:var(--r-md);border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.055);color:var(--on-navy-muted);font-size:.9rem;
+}
+.tarifs b{display:block;font-family:Fraunces,serif;font-size:1.5rem;line-height:1.1;color:var(--yellow)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,3vw,30px)}
 .chips li{
   font-size:.85rem;font-weight:600;
@@ -948,6 +971,9 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--coral-
 .fetes-msg{margin:0;padding:.2em 0 .2em 14px;border-left:3px solid var(--sun-deep);color:var(--ink);line-height:1.5}
 .fetes-msg strong{color:var(--navy)}
 
+.facts.facts--simple > div{grid-template-columns:1fr;gap:4px}
+.facts.facts--simple dd{grid-column:1}
+.resa-note{margin:14px 0 0;font-size:.87rem;color:var(--muted);max-width:46ch}
 .facts{display:grid;gap:2px;margin-top:clamp(18px,2.6vw,26px)}
 .facts > div{
   display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;
