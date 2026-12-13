@@ -65,9 +65,9 @@ dépôt est exactement ce qui est servi.
   ISO), lue par le statut « Ouvert / Fermé » et le calendrier de réservation.
   L'encadré « Horaires des fêtes » (`[data-fetes]` dans `index.html`) se
   masque seul après sa date `data-jusqua` ; le retirer ensuite avec ses
-  règles `.fetes` de `style.css`. Si le samedi 26 décembre 2026 devient
-  fermé : ajouter `'2026-12-26'` à `FERMETURES` et mettre « Fermé » dans
-  l'encadré.
+  règles `.fetes` de `style.css`. Fêtes 2026 : fermé du
+  24 décembre au 2 janvier inclus (décision du 13 déc. 2026), réouverture le 6 janvier ;
+  dates dans `FERMETURES` et `specialOpeningHoursSpecification` du JSON-LD.
 
 ## Animations (mises en ligne le 15 novembre 2026)
 

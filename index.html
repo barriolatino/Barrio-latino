@@ -616,15 +616,7 @@
       <div class="reveal">
         <aside class="fetes" data-fetes data-jusqua="2027-01-02" aria-labelledby="fetes-titre">
           <h3 id="fetes-titre">Horaires des fêtes</h3>
-          <dl class="hours">
-            <div><dt><abbr title="jeudi 24 décembre">jeu. 24 déc.</abbr></dt><dd>12h30 – 14h30 · 19h00 – 22h00</dd></div>
-            <div class="is-closed"><dt><abbr title="vendredi 25 décembre">ven. 25 déc.</abbr></dt><dd>Fermé</dd></div>
-            <div><dt><abbr title="samedi 26 décembre">sam. 26 déc.</abbr></dt><dd><a href="tel:+33981924025">Nous appeler</a></dd></div>
-            <div><dt><abbr title="mercredi 30 décembre">mer. 30 déc.</abbr></dt><dd>12h30 – 14h30 · 19h00 – 22h00</dd></div>
-            <div class="is-closed"><dt><abbr title="jeudi 31 décembre">jeu. 31 déc.</abbr></dt><dd>Fermé</dd></div>
-            <div class="is-closed"><dt><abbr title="vendredi 1er janvier">ven. 1er janv.</abbr></dt><dd>Fermé</dd></div>
-            <div><dt><abbr title="samedi 2 janvier">sam. 2 janv.</abbr></dt><dd>12h30 – 14h30 · 19h00 – 22h00</dd></div>
-          </dl>
+          <p class="fetes-msg"><strong>Fermé du jeudi 24&nbsp;décembre au samedi 2&nbsp;janvier inclus.</strong><br>Réouverture le mercredi 6&nbsp;janvier aux horaires habituels.</p>
         </aside>
         <p class="status status--closed" id="statut" role="status"><i aria-hidden="true"></i>Horaires ci-dessous</p>
         <dl class="hours">
@@ -866,6 +858,9 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"], "opens": "12:30", "closes": "14:30" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"], "opens": "19:00", "closes": "22:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday"], "opens": "00:00", "closes": "00:00" }
+  ],
+  "specialOpeningHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2027-01-02", "opens": "00:00", "closes": "00:00" }
   ],
   "aggregateRating": {
     "@type": "AggregateRating",
