@@ -11,7 +11,7 @@
         {
           "nom": "Nachotes",
           "prix": "10 €",
-          "description": "Chips de maïs, guacamole, pico de gallo, poulet ou bœuf effiloché et cheddar fondu.",
+          "description": "Chips de maïs, guacamole, pico de gallo, poulet ou bœuf effiloché et cheddar fondu. Existe en version végétarienne.",
           "photo": "nachotes"
         },
         {
@@ -91,7 +91,7 @@
         {
           "nom": "Quesadillas",
           "prix": "9 €",
-          "description": "Galette de blé, effiloché de poulet et cheddar fondu.",
+          "description": "Galette de blé, effiloché de poulet et cheddar fondu. Existe en version végétarienne.",
           "photo": "quesadillas"
         }
       ]
