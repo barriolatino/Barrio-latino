@@ -973,6 +973,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--coral-
 
 .facts.facts--simple > div{grid-template-columns:1fr;gap:4px}
 .facts.facts--simple dd{grid-column:1}
+.menu-complet .menu-panel + .menu-panel{margin-top:clamp(30px,4.5vw,48px)}
 .resa-note{margin:14px 0 0;font-size:.87rem;color:var(--muted);max-width:46ch}
 .facts{display:grid;gap:2px;margin-top:clamp(18px,2.6vw,26px)}
 .facts > div{

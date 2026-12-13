@@ -20,31 +20,60 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://barriolatino.github.io/Barrio-latino/"
 WHATSAPP = "33763920998"
 
-# Plats signatures, dans l'ordre d'affichage : nom exact dans menu.json → descriptions
-SIGNATURES = {
-    "Ceviche": ("Fish marinated in lime, leche de tigre, onion and sweet potato.",
-                "Pescado marinado en limón, leche de tigre, cebolla y camote."),
-    "Lomo Saltado": ("Beef stir-fried with onion, tomato and soy sauce, with sautéed potatoes and rice.",
-                     "Res salteada con cebolla, tomate y sillao, con papas salteadas y arroz."),
-    "Chicharrón": ("Crispy pork belly, sautéed potatoes and plantain.",
-                   "Panceta de cerdo crujiente, papas salteadas y plátano."),
-    "Bandeja de la casa": ("Crispy pork, pulled beef, rice, stewed red beans and plantain.",
-                           "Cerdo crujiente, res desmechada, arroz, frijoles rojos guisados y plátano."),
-    "Salchipollo": ("Smoked sausage, crispy chicken, fries and salad with Gigi’s sauce.",
-                    "Salchicha ahumada, pollo crujiente, papas fritas y ensalada con salsa de Gigi."),
-    "Plato Vegetariano": ("Stewed red beans, rice, plantain, totopos and guacamole.",
-                          "Frijoles rojos guisados, arroz, plátano, totopos y guacamole."),
-    "Empanadas": ("Turnover filled with pulled meat.", "Empanada rellena de carne desmechada."),
-    "Tequeños": ("Cheese sticks served with guacamole.", "Palitos de queso con guacamole."),
-    "Patacones Reina": ("Plantains, pulled meat and guacamole.", "Patacones, carne desmechada y guacamole."),
-    "Nachotes": ("Corn chips, guacamole, pico de gallo, pulled chicken or beef and melted cheddar. Vegetarian version available.",
-                 "Totopos de maíz, guacamole, pico de gallo, pollo o res desmechados y cheddar fundido. También en versión vegetariana."),
-    "Tacos mexicains x3": ("Corn tortilla, guacamole, pico de gallo. Chicken and/or beef.",
-                           "Tortilla de maíz, guacamole, pico de gallo. Pollo y/o res."),
-    "Quesadillas": ("Wheat tortilla, pulled chicken and melted cheddar. Vegetarian version available.",
-                    "Tortilla de trigo, pollo desmechado y cheddar fundido. También en versión vegetariana."),
-    "Pisco Sour": ("The Peruvian classic: pisco, lime, sugar syrup and egg white.",
-                   "El clásico peruano: pisco, limón, jarabe de azúcar y clara de huevo."),
+# Carte complète : rubriques (id de menu.json) → (anglais, espagnol)
+RUBRIQUES = {
+    "entrees": ("Starters", "Entrantes"), "plats": ("Mains", "Platos"), "mexicain": ("Mexican", "Mexicano"),
+    "desserts": ("Desserts", "Postres"), "cocktails": ("Cocktails", "Cócteles"), "bieres": ("Beers", "Cervezas"),
+    "vins": ("Wines (bottle)", "Vinos (botella)"), "sans-alcool": ("Soft drinks", "Sin alcohol"),
+    "cafes": ("Coffees", "Cafés"),
+}
+
+# Traductions rangées par TEXTE FRANÇAIS de menu.json (descriptions et notes de rubrique).
+# Si le texte français change, la traduction n'est plus trouvée et la page affiche le
+# français : jamais une traduction périmée. Les prix viennent toujours de menu.json.
+TRADUCTIONS = {
+    "Chips de maïs, guacamole, pico de gallo, poulet ou bœuf effiloché et cheddar fondu. Existe en version végétarienne.":
+        ("Corn chips, guacamole, pico de gallo, pulled chicken or beef and melted cheddar. Vegetarian version available.",
+         "Totopos de maíz, guacamole, pico de gallo, pollo o res desmechados y cheddar fundido. También en versión vegetariana."),
+    "Poisson mariné au citron vert, sauce leche de tigre, oignons et camote.":
+        ("Fish marinated in lime, leche de tigre, onion and sweet potato.", "Pescado marinado en limón, leche de tigre, cebolla y camote."),
+    "Chausson à la viande effilochée.": ("Turnover filled with pulled meat.", "Empanada rellena de carne desmechada."),
+    "Bâtonnets de fromage accompagnés de guacamole.": ("Cheese sticks served with guacamole.", "Palitos de queso con guacamole."),
+    "Bananes plantains, viande effilochée et guacamole.": ("Plantains, pulled meat and guacamole.", "Patacones, carne desmechada y guacamole."),
+    "Porc croustillant, bœuf effiloché, riz, haricots rouges cuisinés et banane plantain.":
+        ("Crispy pork, pulled beef, rice, stewed red beans and plantain.", "Cerdo crujiente, res desmechada, arroz, frijoles rojos guisados y plátano."),
+    "Saucisse fumée, poulet croustillant, frites et salade sauce Gigi.":
+        ("Smoked sausage, crispy chicken, fries and salad with Gigi’s sauce.", "Salchicha ahumada, pollo crujiente, papas fritas y ensalada con salsa de Gigi."),
+    "Poitrine de porc croustillante, pommes de terre sautées et banane plantain.":
+        ("Crispy pork belly, sautéed potatoes and plantain.", "Panceta de cerdo crujiente, papas salteadas y plátano."),
+    "Bœuf sauté aux oignons, tomates et sauce soja, accompagné de pommes de terre sautées et de riz.":
+        ("Beef stir-fried with onion, tomato and soy sauce, with sautéed potatoes and rice.", "Res salteada con cebolla, tomate y sillao, con papas salteadas y arroz."),
+    "Haricots rouges cuisinés, riz, bananes plantains, totopos et guacamole.":
+        ("Stewed red beans, rice, plantain, totopos and guacamole.", "Frijoles rojos guisados, arroz, plátano, totopos y guacamole."),
+    "Galette de maïs, guacamole, pico de gallo. Au choix : poulet et/ou bœuf.":
+        ("Corn tortilla, guacamole, pico de gallo. Chicken and/or beef.", "Tortilla de maíz, guacamole, pico de gallo. Pollo y/o res."),
+    "Galette de blé, effiloché de poulet et cheddar fondu. Existe en version végétarienne.":
+        ("Wheat tortilla, pulled chicken and melted cheddar. Vegetarian version available.", "Tortilla de trigo, pollo desmechado y cheddar fundido. También en versión vegetariana."),
+    "Gâteau aux trois laits recouvert de chantilly.": ("Three-milk cake topped with whipped cream.", "Torta de tres leches cubierta de chantilly."),
+    "Gâteau au chocolat recouvert de la ganache de Gigi.": ("Chocolate cake topped with Gigi’s ganache.", "Torta de chocolate cubierta con la ganache de Gigi."),
+    "Servi avec un coulis aux fruits de la passion.": ("Served with a passion fruit coulis.", "Servido con coulis de maracuyá."),
+    "Le classique péruvien : pisco, citron vert, sirop de sucre et blanc d’œuf.":
+        ("The Peruvian classic: pisco, lime, sugar syrup and egg white.", "El clásico peruano: pisco, limón, jarabe de azúcar y clara de huevo."),
+    "Tequila, sirop de sucre et jus de citron vert.": ("Tequila, sugar syrup and lime juice.", "Tequila, jarabe de azúcar y jugo de limón."),
+    "Rhum, ananas et crème de coco.": ("Rum, pineapple and coconut cream.", "Ron, piña y crema de coco."),
+    "Rhum, menthe fraîche, citron vert et eau gazeuse.": ("Rum, fresh mint, lime and sparkling water.", "Ron, hierbabuena, limón y agua con gas."),
+    "Rhum, cola et citron vert.": ("Rum, cola and lime.", "Ron, cola y limón."),
+    "Pisco, ginger ale et citron vert.": ("Pisco, ginger ale and lime.", "Pisco, ginger ale y limón."),
+    "Pérou.": ("Peru.", "Perú."), "Argentine.": ("Argentina.", "Argentina."),
+    "Mexique.": ("Mexico.", "México."), "Colombie.": ("Colombia.", "Colombia."),
+    "Chili. La bouteille.": ("Chile. Per bottle.", "Chile. La botella."),
+    "Argentine. La bouteille.": ("Argentina. Per bottle.", "Argentina. La botella."),
+    "Boisson maltée colombienne.": ("Colombian malt drink.", "Bebida de malta colombiana."),
+    "Le soda emblématique du Pérou.": ("Peru’s iconic soft drink.", "La gaseosa emblemática del Perú."),
+    "Citronnade glacée.": ("Frozen lemonade.", "Limonada helada."),
+    "Selon les fruits du moment.": ("Made with seasonal fruit.", "Según la fruta de temporada."),
+    "Cocktails sans alcool : 7 € · Digestif : 6 €": ("Alcohol-free cocktails: €7 · Digestif: €6", "Cócteles sin alcohol: 7 € · Digestivo: 6 €"),
+    "22 € la bouteille": ("€22 per bottle", "22 € la botella"),
 }
 
 TEXTES = {
@@ -60,10 +89,11 @@ TEXTES = {
         "photo_alt": "Gianella and Clément Pélissier in the Barrio Latino dining room, in front of the pink neon sign and the plant wall.",
         "story_eyebrow": "Our story", "story_h2": "A family address in the rue du Port",
         "story": "In 2025, Gianella, originally from Lima, and Clément took over Barrio Latino. Gianella had worked here both in the dining room and the kitchen. The décor was redesigned in their image — pink neon, paper fans, handmade hibiscus flowers — while the menu keeps its South American identity with a Peruvian touch.",
-        "menu_eyebrow": "The menu", "menu_h2": "Signature dishes",
-        "menu_intro": "From ceviche to pisco sour, everything is homemade. Dishes are made for sharing: that is the best way to taste your way around the menu.",
+        "menu_eyebrow": "Menu", "menu_h2": "From ceviche to pisco sour, everything is homemade",
+        "menu_intro": "Four cuisines on one menu. Dishes are made for sharing: that is the best way to taste your way around it.",
+        "menu_regimes": "Vegetarian version available for quesadillas and nachotes. Several dishes are naturally gluten-free (tacos and empanadas made with corn flour, ceviche).",
         "vege": "Vegetarian",
-        "menu_note": "Prices include VAT. The menu may change with the seasons. Full menu, desserts and drinks on the <a href=\"../#carte\" lang=\"fr\" hreflang=\"fr\">French page</a>; allergens: <a href=\"../assets/docs/tableau-allergenes.pdf\" target=\"_blank\" rel=\"noopener\">dish-by-dish table</a> (PDF, in French).",
+        "menu_note": "Prices include VAT. The menu may change with the seasons. Allergens: <a href=\"../assets/docs/tableau-allergenes.pdf\" target=\"_blank\" rel=\"noopener\">dish-by-dish table</a> (PDF, in French).",
         "cat_eyebrow": "Catering & private events", "cat_h2": "Barrio Latino comes to your event",
         "catering": "Catering & private events: buffets from €20 to €30 per person, and cocktail jars ready to serve — passion fruit mojito or piña colada, €40 for 3 litres, €100 for 8 litres. Our dining room seats 40 to 50 guests for private events; at your home or venue, we can cater for larger groups.",
         "jar3": "3-litre jar", "jar8": "8-litre jar", "buffet": "per person, buffet",
@@ -101,10 +131,11 @@ TEXTES = {
         "photo_alt": "Gianella y Clément Pélissier en la sala del Barrio Latino, delante del neón rosa y del muro vegetal.",
         "story_eyebrow": "Nuestra historia", "story_h2": "Una casa familiar en la rue du Port",
         "story": "En 2025, Gianella, originaria de Lima, y Clément retomaron el Barrio Latino. Gianella había trabajado aquí tanto en sala como en cocina. La decoración se renovó a su imagen — neón rosa, abanicos de papel, flores de hibisco hechas a mano — y la carta mantiene su identidad sudamericana con un toque peruano.",
-        "menu_eyebrow": "La carta", "menu_h2": "Platos de la casa",
-        "menu_intro": "Del ceviche al pisco sour, todo es casero. Los platos se comparten: es la mejor manera de recorrer la carta.",
+        "menu_eyebrow": "Carta", "menu_h2": "Del ceviche al pisco sour, todo es casero",
+        "menu_intro": "Cuatro cocinas en una sola carta. Los platos se comparten: es la mejor manera de recorrerla.",
+        "menu_regimes": "Quesadillas y nachotes disponibles en versión vegetariana. Varios platos son naturalmente sin gluten (tacos y empanadas de harina de maíz, ceviche).",
         "vege": "Vegetariano",
-        "menu_note": "Precios con IVA incluido. La carta puede cambiar según la temporada. Carta completa, postres y bebidas en la <a href=\"../#carte\" lang=\"fr\" hreflang=\"fr\">página en francés</a>; alérgenos: <a href=\"../assets/docs/tableau-allergenes.pdf\" target=\"_blank\" rel=\"noopener\">tabla plato por plato</a> (PDF, en francés).",
+        "menu_note": "Precios con IVA incluido. La carta puede cambiar según la temporada. Alérgenos: <a href=\"../assets/docs/tableau-allergenes.pdf\" target=\"_blank\" rel=\"noopener\">tabla plato por plato</a> (PDF, en francés).",
         "cat_eyebrow": "Catering y eventos", "cat_h2": "El Barrio Latino va a tu evento",
         "catering": "Catering y eventos privados: bufés de 20 a 30 € por persona y jarras de cócteles listas para servir — mojito de maracuyá o piña colada, 40 € la jarra de 3 litros y 100 € la de 8 litros. Nuestra sala acoge de 40 a 50 personas en eventos privados; en tu casa o en tu lugar, podemos atender grupos más grandes.",
         "jar3": "jarra de 3 litros", "jar8": "jarra de 8 litros", "buffet": "por persona, bufé",
@@ -148,7 +179,7 @@ def prix(p, lang):
     m = re.search(r"\d+(?:,\d+)?", p)
     if not m:
         return e(p)
-    return f"€{m.group()}" if lang == "en" else f"{m.group()}&nbsp;€"
+    return f"€{m.group().replace(',', '.')}" if lang == "en" else f"{m.group()}&nbsp;€"
 
 
 def svg(index_html, classe):
@@ -160,15 +191,19 @@ def svg(index_html, classe):
 
 def page(lang, menu, index_html):
     T = TEXTES[lang]
-    plats = {p["nom"]: p for c in menu["categories"] for p in c["plats"]}
-    lignes, items_ld = [], []
-    for nom, desc in SIGNATURES.items():
-        p = plats.get(nom)
-        if not p:
-            continue
-        d = desc[T["i"]]
-        tag = f'<span class="tag-vege">{T["vege"]}</span>' if p.get("vege") else ""
-        lignes.append(f'<article class="dish"><h4>{e(nom)}{tag}</h4><span class="price">{prix(p["prix"], lang)}</span><p>{e(d)}</p></article>')
+    trad = lambda fr: e(TRADUCTIONS[fr][T["i"]]) if fr in TRADUCTIONS else e(fr)
+    rubriques = []
+    for cat in menu["categories"]:
+        lignes = []
+        for p in cat["plats"]:
+            tag = f'<span class="tag-vege">{T["vege"]}</span>' if p.get("vege") else ""
+            desc = f'<p>{trad(p["description"])}</p>' if p.get("description") else ""
+            lignes.append(f'<article class="dish"><h4>{e(p["nom"])}{tag}</h4><span class="price">{prix(p["prix"], lang)}</span>{desc}</article>')
+        titre = RUBRIQUES[cat["id"]][T["i"]] if cat["id"] in RUBRIQUES else cat["label"]
+        sous = f'<span>{e(cat.get("label_es", ""))}</span>' if lang == "en" else ""
+        note = f'<span class="menu-note">{trad(cat["note"])}</span>' if cat.get("note") else ""
+        rubriques.append(f'<div class="menu-panel"><div class="menu-panel-head"><h3>{e(titre)}</h3>{sous}{note}</div>'
+                         f'<div class="dishes">{"".join(lignes)}</div></div>')
     hours = "\n".join(
         f'          <div data-dow="{DOW[i]}"{" class=\"is-closed\"" if i in (0, 1, 6) else ""}><dt>{T["days"][i]}</dt><dd>{T["closed"] if i in (0, 1, 6) else T["open"]}</dd></div>'
         for i in range(7))
@@ -287,10 +322,10 @@ def page(lang, menu, index_html):
       <h2>{e(T["menu_h2"])}</h2>
       <p class="lead">{e(T["menu_intro"])}</p>
     </div>
-    <div class="menu-panel">
-      <div class="dishes">{"".join(lignes)}</div>
+    <div class="menu-complet">
+      {"".join(rubriques)}
     </div>
-    <div class="menu-foot"><div><p>{T["menu_note"]}</p></div></div>
+    <div class="menu-foot"><div><p>{e(T["menu_regimes"])}</p><p>{T["menu_note"]}</p></div></div>
   </div>
 </section>
 
