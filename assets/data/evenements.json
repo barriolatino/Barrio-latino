@@ -1,9 +1,9 @@
 {
   "_mode_emploi": "Pour modifier les evenements : editez ce fichier. \"prochain\" est l'encart mis en avant en haut de la section — laissez \"titre\" vide pour masquer l'encart. Tant que \"date\" reste vide, l'encart s'intitule « À l'affiche » ; des que vous y mettez une date, il devient « Prochain evenement ». \"recurrents\" est la liste des cartes affichees en dessous.",
   "prochain": {
-    "titre": "Fiesta Latina",
-    "date": "",
-    "description": "Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste. La date de la prochaine est annoncée sur notre Instagram.",
+    "titre": "Soirée Chilcano",
+    "date": "jeudi 14 janvier 2027",
+    "description": "La première Fiesta Latina de 2027, autour du chilcano (pisco, ginger ale et citron vert). Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste.",
     "lien": "https://www.instagram.com/barriolatino_fr"
   },
   "recurrents": [
