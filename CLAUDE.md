@@ -207,3 +207,10 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
   les deux). La réponse sur les horaires renvoie à l'encadré des fêtes au lieu de dates.
 - Traiteur (13 déc. 2026) : buffet 20 à 30 € par personne, jarre de cocktail 40 € (3 l) ou
   100 € (8 l). Privatisation : 40 à 50 personnes dans la salle, plus à l'extérieur. Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.
+
+## Fiestas Latina 2027 (13 déc. 2026)
+
+Calendrier des 15 soirées dans `assets/data/evenements.json` (clé `fiestas`, dates ISO, `horaire` commun).
+`main.js` affiche seul la prochaine fiesta non passée (date de Paris, jusqu'au soir même) dans l'encart
+`#nextEvent` et dans la carte `recurrents` marquée `"fiesta": true` (« Soirée spéciale »). Après la dernière :
+l'encart reprend `prochain`, la carte affiche « À venir ». Les cartes bachata et karaoké sont fixes.

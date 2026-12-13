@@ -534,7 +534,35 @@
   /* ======================================================================
      6. Evenements (assets/data/evenements.json)
      ====================================================================== */
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+    'septembre', 'octobre', 'novembre', 'décembre'];
+  /* « 2027-04-01 » → « jeudi 1er avril 2027 » */
+  function dateLongue(iso) {
+    var p = iso.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]);
+    return JOURS[d.getDay()] + '\u00a0' + (p[2] === 1 ? '1er' : p[2]) + '\u00a0' + MOIS[p[1] - 1] + ' ' + p[0];
+  }
+  /* Prochaine fiesta du calendrier, affichée jusqu'au soir même (date de Paris). */
+  function prochaineFiesta(data) {
+    var auj;
+    try { auj = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); }
+    catch (e) { auj = new Date().toISOString().slice(0, 10); }
+    var liste = (data.fiestas || []).filter(function (f) { return f.date >= auj; })
+      .sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    return liste[0] || null;
+  }
+
   function renderEvents(data) {
+    var fiesta = prochaineFiesta(data);
+    var horaire = data.horaire ? ', ' + data.horaire : '';
+    if (fiesta) {
+      data.prochain = {
+        titre: fiesta.titre, date: dateLongue(fiesta.date),
+        description: (data.horaire ? data.horaire.charAt(0).toUpperCase() + data.horaire.slice(1) + '. ' : '') +
+          fiesta.description + ' Réservation conseillée.',
+        lien: data.prochain && data.prochain.lien
+      };
+    }
     var next = $('#nextEvent');
     if (next) {
       if (data.prochain && data.prochain.titre) {
@@ -563,6 +591,16 @@
     if (!list) return;
     list.innerHTML = '';
     (data.recurrents || []).forEach(function (ev) {
+      if (ev.fiesta && fiesta) {
+        var d = dateLongue(fiesta.date);
+        list.appendChild(el('article', { class: 'card event-card' }, [
+          el('p', { class: 'accroche', text: ev.accroche || '' }),
+          el('h3', { text: fiesta.titre }),
+          el('p', { class: 'event-date', text: d.charAt(0).toUpperCase() + d.slice(1) + horaire }),
+          el('p', { text: fiesta.description + ' Réservation conseillée.' })
+        ]));
+        return;
+      }
       list.appendChild(el('article', { class: 'card event-card' }, [
         el('p', { class: 'accroche', text: ev.accroche || '' }),
         el('h3', { text: ev.titre }),

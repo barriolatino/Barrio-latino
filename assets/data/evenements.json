@@ -1,9 +1,87 @@
 {
-  "_mode_emploi": "Pour modifier les evenements : editez ce fichier. \"prochain\" est l'encart mis en avant en haut de la section — laissez \"titre\" vide pour masquer l'encart. Tant que \"date\" reste vide, l'encart s'intitule « À l'affiche » ; des que vous y mettez une date, il devient « Prochain evenement ». \"recurrents\" est la liste des cartes affichees en dessous.",
+  "_mode_emploi": "Pour modifier les evenements : editez ce fichier. \"fiestas\" est le calendrier des Fiestas Latina (date au format AAAA-MM-JJ) : le site affiche tout seul la prochaine dont la date n'est pas passee, dans l'encart du haut et dans la carte marquee \"fiesta\": true, jusqu'au soir meme. Ajouter, deplacer ou retirer une soiree = modifier sa ligne. \"horaire\" vaut pour toutes les fiestas. Quand il n'y a plus de fiesta a venir, l'encart du haut reprend \"prochain\" (laissez \"titre\" vide pour le masquer ; sans \"date\" il s'intitule « À l'affiche ») et la carte affiche « À venir ». \"recurrents\" est la liste des cartes affichees en dessous.",
+  "horaire": "de 19 h à 22 h",
+  "fiestas": [
+    {
+      "date": "2027-01-14",
+      "titre": "Soirée Chilcano",
+      "description": "La première Fiesta Latina de 2027, autour du chilcano (pisco, ginger ale et citron vert). Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste."
+    },
+    {
+      "date": "2027-02-06",
+      "titre": "Carnaval et Journée du Pisco Sour",
+      "description": "Le carnaval s’invite au Barrio Latino le jour où le Pérou fête son cocktail national. Pisco sour au comptoir et musique latine jusqu’au bout de la soirée."
+    },
+    {
+      "date": "2027-02-25",
+      "titre": "Soirée Margarita",
+      "description": "Dans la foulée de la journée de la margarita (22 février) : tequila, citron vert et musique mexicaine."
+    },
+    {
+      "date": "2027-03-11",
+      "titre": "Soirée Colombie",
+      "description": "Cap sur la Colombie : cumbia, Club Colombia bien fraîche et les saveurs de la bandeja."
+    },
+    {
+      "date": "2027-04-01",
+      "titre": "Soirée Tacos",
+      "description": "Au lendemain de la journée du taco (31 mars), les tacos passent au premier plan, avec guacamole et pico de gallo maison."
+    },
+    {
+      "date": "2027-04-08",
+      "titre": "Soirée Venezuela",
+      "description": "Une soirée aux couleurs du Venezuela : tequeños, patacones et musique pour danser."
+    },
+    {
+      "date": "2027-05-06",
+      "titre": "Cinco de Mayo",
+      "description": "Au lendemain du 5 mai, on fête le Mexique : margaritas, tacos et musique mexicaine."
+    },
+    {
+      "date": "2027-06-24",
+      "titre": "Inti Raymi",
+      "description": "Le jour même de la fête du Soleil des Incas, célébrée chaque 24 juin à Cuzco : une soirée péruvienne, du ceviche au pisco sour."
+    },
+    {
+      "date": "2027-07-10",
+      "titre": "Piña Colada et Mojito",
+      "description": "Les journées de la piña colada et du mojito (10 et 11 juillet) se fêtent en jarre ou au verre, pour lancer l’été."
+    },
+    {
+      "date": "2027-07-29",
+      "titre": "Fiestas Patrias",
+      "description": "Le Pérou fête son indépendance les 28 et 29 juillet, et le Barrio Latino avec lui. Dernière fiesta avant la pause d’août."
+    },
+    {
+      "date": "2027-09-16",
+      "titre": "Indépendance du Mexique",
+      "description": "Le jour même de la fête nationale mexicaine : ¡Viva México! Tacos, margaritas et musique pour la rentrée."
+    },
+    {
+      "date": "2027-10-07",
+      "titre": "Soirée Pérou",
+      "description": "Une soirée 100 % péruvienne : ceviche, lomo saltado, pisco sour et Inca Kola."
+    },
+    {
+      "date": "2027-10-31",
+      "titre": "Día de los Muertos",
+      "description": "Ouverture exceptionnelle un dimanche pour fêter le Día de los Muertos à la mexicaine : couleurs, musique et cocktails."
+    },
+    {
+      "date": "2027-11-11",
+      "titre": "Les quatre pays",
+      "description": "Pérou, Colombie, Venezuela et Mexique réunis le temps d’une soirée, un jeudi férié : toute la carte fait la fête."
+    },
+    {
+      "date": "2027-12-09",
+      "titre": "Noël latino",
+      "description": "Noël à la latino-américaine, en avance sur le calendrier : musique, cocktails et dernière fiesta de l’année."
+    }
+  ],
   "prochain": {
-    "titre": "Soirée Chilcano",
-    "date": "jeudi 14 janvier 2027",
-    "description": "La première Fiesta Latina de 2027, autour du chilcano (pisco, ginger ale et citron vert). Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste.",
+    "titre": "Fiesta Latina",
+    "date": "",
+    "description": "Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste. La date de la prochaine est annoncée sur notre Instagram.",
     "lien": "https://www.instagram.com/barriolatino_fr"
   },
   "recurrents": [
@@ -20,7 +98,8 @@
     {
       "titre": "À venir",
       "accroche": "Soirée spéciale",
-      "description": ""
+      "description": "",
+      "fiesta": true
     }
   ]
 }

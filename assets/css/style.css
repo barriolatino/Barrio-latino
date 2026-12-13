@@ -692,6 +692,7 @@ strong{font-weight:700}
 .event-card{border-left:4px solid var(--turquoise)}
 .event-card:nth-child(2){border-left-color:var(--yellow)}
 .event-card:nth-child(3){border-left-color:var(--coral)}
+.event-card .event-date{font-weight:700;color:var(--navy);margin-bottom:.35em}
 .event-card .accroche{
   font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   color:var(--sun-deep);margin:0 0 .35em;
