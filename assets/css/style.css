@@ -661,6 +661,16 @@ strong{font-weight:700}
   background:rgba(255,255,255,.055);color:var(--on-navy-muted);font-size:.9rem;
 }
 .tarifs b{display:block;font-family:Fraunces,serif;font-size:1.5rem;line-height:1.1;color:var(--yellow)}
+.temoignage{
+  margin:clamp(22px,3vw,30px) 0 0;max-width:62ch;
+  padding:clamp(16px,2.4vw,22px) clamp(18px,2.8vw,26px);
+  border-left:3px solid var(--yellow);border-radius:0 var(--r-md) var(--r-md) 0;
+  background:rgba(255,255,255,.055);
+}
+.temoignage blockquote{margin:0}
+.temoignage p{margin:0;font-family:Fraunces,serif;font-style:italic;font-size:clamp(1.05rem,1.8vw,1.2rem);line-height:1.45;color:var(--on-navy)}
+.temoignage figcaption{margin-top:.7rem;font-size:.88rem;color:var(--on-navy-muted)}
+.temoignage b{color:var(--yellow);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,3vw,30px)}
 .chips li{
   font-size:.85rem;font-weight:600;

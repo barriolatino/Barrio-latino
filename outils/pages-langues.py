@@ -96,6 +96,7 @@ TEXTES = {
         "menu_note": "Prices include VAT. The menu may change with the seasons. Allergens: <a href=\"../assets/docs/tableau-allergenes.pdf\" target=\"_blank\" rel=\"noopener\">dish-by-dish table</a> (PDF, in French).",
         "cat_eyebrow": "Catering & private events", "cat_h2": "Barrio Latino comes to your event",
         "catering": "Catering & private events: buffets from €20 to €30 per person, and cocktail jars ready to serve — mojito or piña colada, €40 for 3 litres, €100 for 8 litres. Our dining room seats 40 to 50 guests for private events; at your home or venue, we can cater for larger groups.",
+        "temoignage": "“Thank you again for this wonderful service, everyone seemed very satisfied.”", "temoignage_qui": "Christmas buffet",
         "jar3": "3-litre jar", "jar8": "8-litre jar", "buffet": "per person, buffet",
         "quote": "Free quote on WhatsApp",
         "wa_quote": "Hello Barrio Latino! I would like a catering quote.\n\nType of event: \nDate: \nPlace: \nNumber of guests: ",
@@ -138,6 +139,7 @@ TEXTES = {
         "menu_note": "Precios con IVA incluido. La carta puede cambiar según la temporada. Alérgenos: <a href=\"../assets/docs/tableau-allergenes.pdf\" target=\"_blank\" rel=\"noopener\">tabla plato por plato</a> (PDF, en francés).",
         "cat_eyebrow": "Catering y eventos", "cat_h2": "El Barrio Latino va a tu evento",
         "catering": "Catering y eventos privados: bufés de 20 a 30 € por persona y jarras de cócteles listas para servir — mojito o piña colada, 40 € la jarra de 3 litros y 100 € la de 8 litros. Nuestra sala acoge de 40 a 50 personas en eventos privados; en tu casa o en tu lugar, podemos atender grupos más grandes.",
+        "temoignage": "«Muchas gracias por esta hermosa prestación, todo el mundo parecía muy satisfecho.»", "temoignage_qui": "bufé de Navidad",
         "jar3": "jarra de 3 litros", "jar8": "jarra de 8 litros", "buffet": "por persona, bufé",
         "quote": "Presupuesto gratis por WhatsApp",
         "wa_quote": "¡Hola Barrio Latino! Quisiera un presupuesto de catering.\n\nTipo de evento: \nFecha: \nLugar: \nNúmero de personas: ",
@@ -343,6 +345,10 @@ def page(lang, menu, index_html):
         <li><b>{prix("100", lang)}</b> {e(T["jar8"])}</li>
       </ul>
     </div>
+    <figure class="temoignage">
+      <blockquote><p>{e(T["temoignage"])}</p></blockquote>
+      <figcaption>— <b>France Active Auvergne</b>, {e(T["temoignage_qui"])}</figcaption>
+    </figure>
     <div class="btn-row" style="margin-top:28px">
       <a class="btn btn--whatsapp" href="{e(wa(T["wa_quote"]))}" target="_blank" rel="noopener">{e(T["quote"])}</a>
     </div>

@@ -205,6 +205,7 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
   citation de La Montagne. Changer un palmarès = vérifier la source avant.
 - Section `#faq` : le texte visible et le JSON-LD `FAQPage` doivent rester identiques (modifier
   les deux). La réponse sur les horaires renvoie à l'encadré des fêtes au lieu de dates.
+- Témoignage `.temoignage` (section traiteur, et `pages-langues.py` pour EN/ES) : France Active Auvergne, buffet de Noël du 11 déc. 2026, citation autorisée par écrit le 14 déc. 2026. Ne jamais la reformuler ni y ajouter d’étoiles.
 - Traiteur (13 déc. 2026) : buffet 20 à 30 € par personne, jarre de cocktail 40 € (3 l) ou
   100 € (8 l). Privatisation : 40 à 50 personnes dans la salle, plus à l'extérieur. Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.
 
