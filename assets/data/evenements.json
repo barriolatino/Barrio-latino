@@ -1,7 +1,13 @@
 {
-  "_mode_emploi": "Pour modifier les evenements : editez ce fichier. \"fiestas\" est le calendrier des Fiestas Latina (date au format AAAA-MM-JJ) : le site affiche tout seul la prochaine dont la date n'est pas passee, dans l'encart du haut et dans la carte marquee \"fiesta\": true, jusqu'au soir meme. Ajouter, deplacer ou retirer une soiree = modifier sa ligne. \"horaire\" vaut pour toutes les fiestas. Quand il n'y a plus de fiesta a venir, l'encart du haut reprend \"prochain\" (laissez \"titre\" vide pour le masquer ; sans \"date\" il s'intitule « À l'affiche ») et la carte affiche « À venir ». \"recurrents\" est la liste des cartes affichees en dessous.",
+  "_mode_emploi": "Pour modifier les evenements : editez ce fichier. \"fiestas\" est le calendrier des Fiestas Latina (date au format AAAA-MM-JJ) : le site affiche tout seul la prochaine dont la date n'est pas passee, dans l'encart du haut et dans la carte marquee \"fiesta\": true, jusqu'au soir meme. Ajouter, deplacer ou retirer une soiree = modifier sa ligne. \"horaire\" vaut pour toutes les fiestas, sauf celles qui ont leur propre \"horaire\". Quand il n'y a plus de fiesta a venir, l'encart du haut reprend \"prochain\" (laissez \"titre\" vide pour le masquer ; sans \"date\" il s'intitule « À l'affiche ») et la carte affiche « À venir ». \"recurrents\" est la liste des cartes affichees en dessous.",
   "horaire": "de 19 h à 22 h",
   "fiestas": [
+    {
+      "date": "2026-12-26",
+      "titre": "Fiesta Latina : Baile Inolvidable",
+      "horaire": "à partir de 23 h",
+      "description": "La soirée latine du lendemain de Noël, avec DJ Randy et DJ Ilxus aux platines. Entrée gratuite."
+    },
     {
       "date": "2027-01-14",
       "titre": "Soirée Chilcano",

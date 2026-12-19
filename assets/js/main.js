@@ -554,11 +554,12 @@
 
   function renderEvents(data) {
     var fiesta = prochaineFiesta(data);
-    var horaire = data.horaire ? ', ' + data.horaire : '';
+    var h = (fiesta && fiesta.horaire) || data.horaire; /* horaire propre à une soirée, sinon l'horaire commun */
+    var horaire = h ? ', ' + h : '';
     if (fiesta) {
       data.prochain = {
         titre: fiesta.titre, date: dateLongue(fiesta.date),
-        description: (data.horaire ? data.horaire.charAt(0).toUpperCase() + data.horaire.slice(1) + '. ' : '') +
+        description: (h ? h.charAt(0).toUpperCase() + h.slice(1) + '. ' : '') +
           fiesta.description + ' Réservation conseillée.',
         lien: data.prochain && data.prochain.lien
       };
