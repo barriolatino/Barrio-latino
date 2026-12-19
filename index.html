@@ -648,7 +648,7 @@
       <div class="reveal">
         <aside class="fetes" data-fetes data-jusqua="2027-01-02" aria-labelledby="fetes-titre">
           <h3 id="fetes-titre">Horaires des fêtes</h3>
-          <p class="fetes-msg"><strong>Fermé du jeudi 24&nbsp;décembre au samedi 2&nbsp;janvier inclus.</strong><br>Réouverture le mercredi 6&nbsp;janvier aux horaires habituels.</p>
+          <p class="fetes-msg"><strong>Fermé du jeudi 24&nbsp;décembre au samedi 2&nbsp;janvier inclus,</strong> sauf le <strong>samedi 26&nbsp;décembre</strong>&nbsp;: ouverture exceptionnelle midi et soir (12h30 – 14h30 · 19h00 – 22h00).<br>Réouverture le mercredi 6&nbsp;janvier aux horaires habituels.</p>
         </aside>
         <p class="status status--closed" id="statut" role="status"><i aria-hidden="true"></i>Horaires ci-dessous</p>
         <dl class="hours">
@@ -892,7 +892,10 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday"], "opens": "00:00", "closes": "00:00" }
   ],
   "specialOpeningHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2027-01-02", "opens": "00:00", "closes": "00:00" }
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" },
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-26", "validThrough": "2026-12-26", "opens": "12:30", "closes": "14:30" },
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-26", "validThrough": "2026-12-26", "opens": "19:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-27", "validThrough": "2027-01-02", "opens": "00:00", "closes": "00:00" }
   ],
   "aggregateRating": {
     "@type": "AggregateRating",

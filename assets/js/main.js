@@ -217,8 +217,8 @@
                    5: [[750, 870], [1140, 1320]], 6: [[750, 870], [1140, 1320]] };
   /* Fermetures exceptionnelles (dates de Paris) : statut et calendrier de reservation.
      L'encadre [data-fetes] se masque apres sa date data-jusqua. */
-  var FERMETURES = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-30', '2026-12-31',
-    '2027-01-01', '2027-01-02']; /* fêtes : fermé du 24 déc. au 2 janv. inclus (jours d'ouverture seulement) */
+  var FERMETURES = ['2026-12-24', '2026-12-25', '2026-12-30', '2026-12-31',
+    '2027-01-01', '2027-01-02']; /* fêtes : fermé du 24 déc. au 2 janv. inclus (jours d'ouverture seulement), sauf le 26 déc. ouvert midi et soir */
 
   function addDays(isoStr, n) {
     var d = new Date(isoStr + 'T12:00:00Z');

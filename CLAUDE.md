@@ -71,7 +71,7 @@ dépôt est exactement ce qui est servi.
   L'encadré « Horaires des fêtes » (`[data-fetes]` dans `index.html`) se
   masque seul après sa date `data-jusqua` ; le retirer ensuite avec ses
   règles `.fetes` de `style.css`. Fêtes 2026 : fermé du
-  24 décembre au 2 janvier inclus (décision du 13 déc. 2026), réouverture le 6 janvier ;
+  24 décembre au 2 janvier inclus (décision du 13 déc. 2026), sauf le samedi 26 décembre ouvert midi et soir (décision du 19 déc. 2026), réouverture le 6 janvier ;
   dates dans `FERMETURES` et `specialOpeningHoursSpecification` du JSON-LD.
 
 ## Animations (mises en ligne le 15 novembre 2026)
