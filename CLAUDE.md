@@ -134,9 +134,9 @@ identité légale (PELISSIER ARANIBAR, SARL, SIREN 989 353 354, cogérance).
 ## Galeries et affichage plein écran
 
 Tout conteneur portant `data-galerie` forme un groupe de photos : les flèches
-de la lightbox tournent à l'intérieur du groupe cliqué. Il y en a onze — la
-galerie photos (`.mosaic`), la galerie traiteur (`.traiteur-gallery`) et les
-neuf panneaux de la carte. Ajouter une galerie ne demande aucun code, juste
+de la lightbox tournent à l'intérieur du groupe cliqué. Il y en a douze — la
+galerie photos (`.mosaic`), la galerie traiteur (`.traiteur-gallery`), le flyer
+entreprises (`.flyer-pro`) et les neuf panneaux de la carte. Ajouter une galerie ne demande aucun code, juste
 l'attribut.
 
 Le déclencheur est `[data-galerie] [data-full]`, capté par **délégation sur
@@ -206,6 +206,7 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
 - Section `#faq` : le texte visible et le JSON-LD `FAQPage` doivent rester identiques (modifier
   les deux). La réponse sur les horaires renvoie à l'encadré des fêtes au lieu de dates.
 - Témoignage `.temoignage` (section traiteur, et `pages-langues.py` pour EN/ES) : France Active Auvergne, buffet de Noël du 11 déc. 2026, citation autorisée par écrit le 14 déc. 2026. Ne jamais la reformuler ni y ajouter d’étoiles.
+- Flyer entreprises `.flyer-pro` (section traiteur, 19 déc. 2026) : `assets/img/traiteur/flyer-evenements-entreprises*`, version validée par Clément avec la photo de la soirée Auverboost du 18 déc. (accord de Régis Lachaud). Le flyer est une image : sa note Google n'est pas suivie par `maj-avis-google.py`.
 - Traiteur (13 déc. 2026) : buffet 20 à 30 € par personne, jarre de cocktail 40 € (3 l) ou
   100 € (8 l). Privatisation : 40 à 50 personnes dans la salle, plus à l'extérieur. Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.
 
