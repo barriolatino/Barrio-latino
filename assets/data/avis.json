@@ -5,6 +5,24 @@
   "lien_tous_les_avis": "https://maps.app.goo.gl/Qasq3LsifsPPeCmY7",
   "avis": [
     {
+      "auteur": "Estelle",
+      "etoiles": 5,
+      "texte": "L’équipe du restaurant est très chaleureuse, le cadre très agréable.",
+      "local_guide": false
+    },
+    {
+      "auteur": "Pierre M.",
+      "etoiles": 5,
+      "texte": "Vous arrivez dans un endroit coloré qui vous transporte sur un autre continent.",
+      "local_guide": false
+    },
+    {
+      "auteur": "Tony C.",
+      "etoiles": 5,
+      "texte": "Des prix très attractifs, une qualité de service, et de cuisine qui donne envie d’y retourner chaque week-end !",
+      "local_guide": false
+    },
+    {
       "auteur": "Célia F.",
       "etoiles": 5,
       "texte": "Expérience parfaite, nous reviendrons très vite pour goûter les autres plats de la carte",
@@ -14,24 +32,6 @@
       "auteur": "Bérénice R.",
       "etoiles": 5,
       "texte": "Un resto super sympa, un accueil agréable, une cuisine délicieuse, un décor magnifique et une propreté irréprochable",
-      "local_guide": false
-    },
-    {
-      "auteur": "Erwan B.",
-      "etoiles": 5,
-      "texte": "Petit restaurant latino en plein cœur de Clermont, une salle très jolie et une cuisine délicieuse, je recommande vivement !",
-      "local_guide": false
-    },
-    {
-      "auteur": "Cassandra C.",
-      "etoiles": 5,
-      "texte": "L’ambiance de ce restaurant est conviviale et très familiale, la salsa en fond apportait une touche chaleureuse",
-      "local_guide": false
-    },
-    {
-      "auteur": "Maxime T.",
-      "etoiles": 5,
-      "texte": "Les Nachotes c’était une tuerie, je pense je reviendrais ici juste pour manger ça honnêtement.",
       "local_guide": false
     }
   ]
