@@ -5,33 +5,33 @@
   "lien_tous_les_avis": "https://maps.app.goo.gl/Qasq3LsifsPPeCmY7",
   "avis": [
     {
-      "auteur": "Estelle",
+      "auteur": "Lucas B.",
       "etoiles": 5,
-      "texte": "L’équipe du restaurant est très chaleureuse, le cadre très agréable.",
+      "texte": "Un sans faute, tout est excellent !!",
       "local_guide": false
     },
     {
-      "auteur": "Pierre M.",
+      "auteur": "David C.",
       "etoiles": 5,
-      "texte": "Vous arrivez dans un endroit coloré qui vous transporte sur un autre continent.",
+      "texte": "Excellent Ceviche Péruvien",
       "local_guide": false
     },
     {
-      "auteur": "Tony C.",
+      "auteur": "Zarlak L.",
       "etoiles": 5,
-      "texte": "Des prix très attractifs, une qualité de service, et de cuisine qui donne envie d’y retourner chaque week-end !",
+      "texte": "Un service est agréable et une cuisine franchement bonne, je recommande !",
       "local_guide": false
     },
     {
-      "auteur": "Célia F.",
+      "auteur": "Penelope",
       "etoiles": 5,
-      "texte": "Expérience parfaite, nous reviendrons très vite pour goûter les autres plats de la carte",
+      "texte": "Salle très originale, dépaysement au niveau culinaire et guacamole exceptionnel.",
       "local_guide": false
     },
     {
-      "auteur": "Bérénice R.",
+      "auteur": "Cheryl L.",
       "etoiles": 5,
-      "texte": "Un resto super sympa, un accueil agréable, une cuisine délicieuse, un décor magnifique et une propreté irréprochable",
+      "texte": "La cuisine est absolument excellente, avec de vraies saveurs mexicaines, authentiques et généreuses.",
       "local_guide": false
     }
   ]
