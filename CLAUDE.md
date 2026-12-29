@@ -214,6 +214,12 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
 - Traiteur (13 déc. 2026) : buffet 20 à 30 € par personne, jarre de cocktail 40 € (3 l) ou
   100 € (8 l). Privatisation : 40 à 50 personnes dans la salle, plus à l'extérieur. Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.
 
+## Bandeau de repères et demande de groupe (29 déc. 2026)
+
+- Bandeau `.reperes` sous le titre (FR dans `index.html`, EN/ES dans `pages-langues.py`) : la ligne de réouverture
+  se masque seule après sa date `data-jusqua` ; les horaires y sont écrits une fois de plus (à changer avec les autres).
+  Les pages EN/ES affichent la note Google lue dans `avis.json` (régénérées par `maj-avis-google.py`).
+
 ## Fiestas Latina 2027 (13 déc. 2026)
 
 Calendrier des 15 soirées dans `assets/data/evenements.json` (clé `fiestas`, dates ISO, `horaire` commun).

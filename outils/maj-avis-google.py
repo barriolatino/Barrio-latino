@@ -9,12 +9,14 @@ Endroits mis à jour (ensemble, sinon le site se contredit) :
 - index.html : valeurs affichées avant le chargement du JSON (data-note, data-nb-avis :
   pastille du haut, bandeau sous le titre, section avis),
   meta description, og:description (aperçu de partage) et JSON-LD aggregateRating (Google).
+- en/index.html et es/index.html : régénérés par pages-langues.py (qui lit avis.json).
 
 Ne touche à rien d'autre. Affiche « aucun changement » si les chiffres sont déjà à jour.
 """
 import argparse
 import pathlib
 import re
+import subprocess
 import sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
@@ -57,6 +59,7 @@ def main():
         return
     AVIS.write_text(avis2, encoding="utf-8")
     INDEX.write_text(h, encoding="utf-8")
+    subprocess.run([sys.executable, str(RACINE / "outils/pages-langues.py")], check=True)
     print(f"mis à jour : {note_fr}/5, {a.nombre} avis")
 
 

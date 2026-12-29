@@ -84,6 +84,9 @@ TEXTES = {
         "kicker": "Peru · Colombia · Venezuela · Mexico",
         "h1": "Peruvian & Latin American restaurant in <span class=\"brush\" style=\"--brush:#F5B921\"><span>Clermont-Ferrand</span></span>",
         "tagline": "Four Latin American cuisines, one address in the historic centre: Peru, Colombia, Venezuela and Mexico.",
+        "avis_avant": "on Google,", "avis_apres": "reviews",
+        "reouverture": "We reopen on Wednesday 6 January 2027", "reouverture_detail": "Closed for the holidays until 2 January inclusive",
+        "jours_ouverts": "Wednesday to Saturday",
         "book": "Book a table", "wa_book": "Book on WhatsApp",
         "wa_text": "Hello Barrio Latino! I would like to book a table.\n\nDate: \nTime: \nNumber of guests: \nName: ",
         "photo_alt": "Gianella and Clément Pélissier in the Barrio Latino dining room, in front of the pink neon sign and the plant wall.",
@@ -127,6 +130,9 @@ TEXTES = {
         "kicker": "Perú · Colombia · Venezuela · México",
         "h1": "Restaurante peruano y latinoamericano en <span class=\"brush\" style=\"--brush:#F5B921\"><span>Clermont-Ferrand</span></span>",
         "tagline": "Cuatro cocinas de América Latina en una sola dirección del centro histórico: Perú, Colombia, Venezuela y México.",
+        "avis_avant": "en Google,", "avis_apres": "opiniones",
+        "reouverture": "Reabrimos el miércoles 6 de enero de 2027", "reouverture_detail": "Cerrado por las fiestas hasta el 2 de enero inclusive",
+        "jours_ouverts": "De miércoles a sábado",
         "book": "Reservar una mesa", "wa_book": "Reservar por WhatsApp",
         "wa_text": "¡Hola Barrio Latino! Quisiera reservar una mesa.\n\nFecha: \nHora: \nNúmero de personas: \nNombre: ",
         "photo_alt": "Gianella y Clément Pélissier en la sala del Barrio Latino, delante del neón rosa y del muro vegetal.",
@@ -191,8 +197,11 @@ def svg(index_html, classe):
     return m.group()
 
 
-def page(lang, menu, index_html):
+def page(lang, menu, index_html, avis):
     T = TEXTES[lang]
+    note = f'{avis["note"]:.1f}'
+    if lang == "es":
+        note = note.replace(".", ",")
     trad = lambda fr: e(TRADUCTIONS[fr][T["i"]]) if fr in TRADUCTIONS else e(fr)
     rubriques = []
     for cat in menu["categories"]:
@@ -291,6 +300,20 @@ def page(lang, menu, index_html):
     <div>
       <p class="hero-kicker">{e(T["kicker"])}</p>
       <h1>{T["h1"]}</h1>
+      <ul class="preuves">
+        <li style="--c:var(--sun-deep)"><a href="{e(avis["lien_tous_les_avis"])}" target="_blank" rel="noopener"><b><span data-note>{note}</span>/5</b> <span>{e(T["avis_avant"])} <span data-nb-avis>{avis["nombre"]}</span> {e(T["avis_apres"])}</span></a></li>
+        <li style="--c:var(--coral-deep)"><a href="#info"><b>9 rue du Port</b> <span>63000 Clermont-Ferrand</span></a></li>
+      </ul>
+      <ul class="reperes">
+        <li class="reperes-fort" data-fetes data-jusqua="2027-01-06">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18"/><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8.5 15l2.4 2.4 4.6-4.6"/></svg>
+          <span><b>{e(T["reouverture"])}</b> <span>{e(T["reouverture_detail"])}</span></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          <span><b>{e(T["jours_ouverts"])}</b> <span>{e(T["open"])}</span></span>
+        </li>
+      </ul>
       <p class="lead">{e(T["tagline"])}</p>
       <div class="btn-row">
         <a class="btn" href="tel:+33981924025">{e(T["book"])} · 09 81 92 40 25</a>
@@ -415,6 +438,11 @@ def page(lang, menu, index_html):
 (function () {{
   var d = new Date(), iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   document.querySelectorAll('[data-fetes]').forEach(function (n) {{ n.hidden = iso > n.getAttribute('data-jusqua'); }});
+  /* Note et nombre d'avis Google : toujours ceux du fichier tenu par outils/maj-avis-google.py. */
+  if (window.fetch) fetch('../assets/data/avis.json').then(function (r) {{ return r.json(); }}).then(function (a) {{
+    document.querySelector('[data-note]').textContent = a.note.toFixed(1){'.replace(".", ",")' if lang == "es" else ""};
+    document.querySelector('[data-nb-avis]').textContent = a.nombre;
+  }}).catch(function () {{}});
 }})();
 </script>
 </body>
@@ -425,11 +453,12 @@ def page(lang, menu, index_html):
 def main():
     menu = json.loads((RACINE / "assets/data/menu.json").read_text(encoding="utf-8"))
     index_html = (RACINE / "index.html").read_text(encoding="utf-8")
+    avis = json.loads((RACINE / "assets/data/avis.json").read_text(encoding="utf-8"))
     verifier = "--verifier" in sys.argv
     retard = []
     for lang in TEXTES:
         cible = RACINE / lang / "index.html"
-        contenu = page(lang, menu, index_html)
+        contenu = page(lang, menu, index_html, avis)
         actuel = cible.read_text(encoding="utf-8") if cible.exists() else ""
         if contenu == actuel:
             continue
