@@ -22,6 +22,7 @@ import sys
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 AVIS = RACINE / "assets/data/avis.json"
 INDEX = RACINE / "index.html"
+NOTE_FLYER = "4,8"  # écrite dans l'image assets/img/traiteur/flyer-evenements-entreprises*
 
 
 def remplacer(texte, motif, remplacement, attendu, nom):
@@ -61,6 +62,8 @@ def main():
     INDEX.write_text(h, encoding="utf-8")
     subprocess.run([sys.executable, str(RACINE / "outils/pages-langues.py")], check=True)
     print(f"mis à jour : {note_fr}/5, {a.nombre} avis")
+    if note_fr != NOTE_FLYER:
+        print(f"ATTENTION : le flyer entreprises (image) affiche encore {NOTE_FLYER}. À refaire.")
 
 
 if __name__ == "__main__":

@@ -144,18 +144,20 @@ strong{font-weight:700}
 .head--center{margin-inline:auto;text-align:center}
 .head--center .eyebrow{justify-content:center}
 
-/* Coup de pinceau derrière un mot de titre (masque SVG = couleur libre) */
-.brush{position:relative;display:inline-block;white-space:nowrap;isolation:isolate}
+/* Coup de pinceau derrière un mot de titre. Image de fond déjà colorée, sans masque : certains
+   navigateurs affichaient le dessin du masque lui-même, en noir et par-dessus le texte. */
+.brush{
+  --brush-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath fill='%23F5B921' d='M4 42C2 24 22 14 56 10c38-5 92-8 150-7 42 1 78 5 88 13 9 7 5 22-8 30-10 6-30 10-62 13-46 4-110 6-152 4C20 62 6 56 4 42Z'/%3E%3C/svg%3E");
+  position:relative;display:inline-block;white-space:nowrap;isolation:isolate;
+}
 .brush::before{
   content:"";position:absolute;z-index:-1;
   inset:2% -5% -8% -5%;
-  background-color:var(--brush,var(--yellow));
-  -webkit-mask:var(--brush-img) center/100% 100% no-repeat;
-          mask:var(--brush-img) center/100% 100% no-repeat;
+  background:var(--brush-img) center/100% 100% no-repeat;
 }
-:root{
-  --brush-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath d='M4 42C2 24 22 14 56 10c38-5 92-8 150-7 42 1 78 5 88 13 9 7 5 22-8 30-10 6-30 10-62 13-46 4-110 6-152 4C20 62 6 56 4 42Z'/%3E%3C/svg%3E");
-}
+.brush--turquoise{--brush-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath fill='%232FA39A' d='M4 42C2 24 22 14 56 10c38-5 92-8 150-7 42 1 78 5 88 13 9 7 5 22-8 30-10 6-30 10-62 13-46 4-110 6-152 4C20 62 6 56 4 42Z'/%3E%3C/svg%3E")}
+.brush--orange{--brush-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath fill='%23F2811D' d='M4 42C2 24 22 14 56 10c38-5 92-8 150-7 42 1 78 5 88 13 9 7 5 22-8 30-10 6-30 10-62 13-46 4-110 6-152 4C20 62 6 56 4 42Z'/%3E%3C/svg%3E")}
+.brush--rose{--brush-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath fill='%23E84FA5' d='M4 42C2 24 22 14 56 10c38-5 92-8 150-7 42 1 78 5 88 13 9 7 5 22-8 30-10 6-30 10-62 13-46 4-110 6-152 4C20 62 6 56 4 42Z'/%3E%3C/svg%3E")}
 
 /* =========================  BOUTONS  =================================== */
 
