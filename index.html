@@ -396,7 +396,114 @@
       <li>Baptêmes & communions</li>
     </ul>
 
-    <div class="btn-row reveal" style="margin-top:28px">
+    <div class="groupe reveal" id="groupe">
+      <div class="groupe-intro">
+        <h3>Parlez-nous de votre groupe</h3>
+        <p>Chaque offre entreprise est composée sur mesure. Donnez-nous les grandes lignes, même approximatives : nous vous recontactons avec une proposition.</p>
+      </div>
+      <form class="form" id="grpForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="grpName">Nom et prénom <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="grpName" name="nom" autocomplete="name" maxlength="120" required>
+            <p class="err" id="err-grpName" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="grpCompany">Entreprise ou association
+            <span class="hint">Si vous en représentez une.</span></label>
+            <input type="text" id="grpCompany" name="entreprise" autocomplete="organization" maxlength="120">
+            <p class="err" id="err-grpCompany" role="alert"></p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="grpPhone">Téléphone <span class="req" aria-hidden="true">*</span>
+            <span class="hint">Téléphone ou e-mail : un seul suffit.</span></label>
+            <input type="tel" id="grpPhone" name="telephone" autocomplete="tel" inputmode="tel" maxlength="30">
+            <p class="err" id="err-grpPhone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="grpEmail">E-mail <span class="req" aria-hidden="true">*</span>
+            <span class="hint">Pour recevoir le devis par écrit.</span></label>
+            <input type="email" id="grpEmail" name="email" autocomplete="email" inputmode="email" maxlength="160">
+            <p class="err" id="err-grpEmail" role="alert"></p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="grpOccasion">Occasion <span class="req" aria-hidden="true">*</span></label>
+            <select id="grpOccasion" name="occasion" required><option value="">Choisissez</option><option>Repas d’entreprise</option><option>Anniversaire</option><option>Mariage</option><option>EVJF ou EVG</option><option>Autre</option></select>
+            <p class="err" id="err-grpOccasion" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="grpPeople">Nombre de personnes estimé <span class="req" aria-hidden="true">*</span>
+            <span class="hint">40 à 50 dans notre salle, davantage à l’extérieur.</span></label>
+            <input type="text" id="grpPeople" name="personnes" inputmode="numeric" maxlength="4" required>
+            <p class="err" id="err-grpPeople" role="alert"></p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="grpDate">Date souhaitée <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="grpDate" name="date">
+            <p class="err" id="err-grpDate" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="grpFlex">Votre date est-elle fixée ?</label>
+            <select id="grpFlex" name="flexibilite"><option>Date fixe</option><option>À quelques jours près</option><option>Pas encore de date</option></select>
+            <p class="err" id="err-grpFlex" role="alert"></p>
+          </div>
+        </div>
+        <fieldset class="field choix">
+          <legend class="field-label">Ce qui vous intéresse <span class="hint">Plusieurs choix possibles.</span></legend>
+          <div class="choix-liste">
+            <label class="slot"><input type="checkbox" name="service" value="En salle"><span>En salle</span></label>
+            <label class="slot"><input type="checkbox" name="service" value="Buffet livré"><span>Buffet livré</span></label>
+            <label class="slot"><input type="checkbox" name="service" value="Jarres de cocktails"><span>Jarres de cocktails</span></label>
+            <label class="slot"><input type="checkbox" name="service" value="Atelier cocktail"><span>Atelier cocktail</span></label>
+            <label class="slot"><input type="checkbox" name="service" value="À définir ensemble"><span>À définir ensemble</span></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="grpBudgetType">Budget
+            <span class="hint">Buffet : 20 à 30&nbsp;€ par personne. Jarre de 3&nbsp;litres : 40&nbsp;€, de 8&nbsp;litres : 100&nbsp;€.</span></label>
+            <select id="grpBudgetType" name="budget_type"><option value="">Je ne sais pas encore</option><option value="par personne">Par personne</option><option value="au total">Au total</option></select>
+            <p class="err" id="err-grpBudgetType" role="alert"></p>
+          </div>
+          <div class="field" id="grpBudgetBloc" hidden>
+            <label for="grpBudget">Montant en euros <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="grpBudget" name="budget" inputmode="decimal" maxlength="9">
+            <p class="err" id="err-grpBudget" role="alert"></p>
+          </div>
+        </div>
+          <div class="field">
+            <label for="grpNote">Régimes, allergies et précisions
+            <span class="hint">Végétarien, sans gluten, lieu de livraison, déroulé de la soirée…</span></label>
+            <textarea id="grpNote" name="precisions" rows="3" maxlength="1500"></textarea>
+            <p class="err" id="err-grpNote" role="alert"></p>
+          </div>
+        <p class="vh" aria-hidden="true"><label for="grpSite">Laissez ce champ vide</label><input type="text" id="grpSite" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+        <div class="field">
+          <label class="accord"><input type="checkbox" id="grpOk"> <span>J’accepte que vous me recontactiez au sujet de cette demande. <span class="req" aria-hidden="true">*</span> <span class="hint">Aucune newsletter. Vos données servent seulement à vous répondre : <a href="mentions-legales.html#donnees">en savoir plus</a>.</span></span></label>
+          <p class="err" id="err-grpOk" role="alert"></p>
+        </div>
+        <div class="form-foot">
+          <div class="btn-row"><button class="btn" type="submit" id="grpSend">Envoyer ma demande</button></div>
+          <p class="confirm-note confirm-note--ok" id="grpDone" role="status" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Merci, votre demande est bien partie. Nous revenons vers vous pour en parler. Pour ajouter un détail, écrivez-nous sur WhatsApp au 07&nbsp;63&nbsp;92&nbsp;09&nbsp;98.</span>
+          </p>
+          <p class="confirm-note" id="grpFail" role="alert" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+            <span>L’envoi n’a pas abouti, votre demande ne nous est pas parvenue. <a id="grpWa" href="https://wa.me/33763920998" target="_blank" rel="noopener">Envoyez-la par WhatsApp</a> (le message est déjà rempli) ou réessayez.</span>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <p class="groupe-ou reveal">Vous préférez écrire directement ?</p>
+    <div class="btn-row reveal" style="margin-top:12px">
       <a class="btn btn--whatsapp" target="_blank" rel="noopener" href="https://wa.me/33763920998?text=Bonjour%20Barrio%20Latino%20!%20Je%20souhaite%20un%20devis%20traiteur.%0A%0AType%20d%E2%80%99%C3%A9v%C3%A9nement%20%3A%20%0ADate%20%3A%20%0ALieu%20%3A%20%0ANombre%20d%E2%80%99invit%C3%A9s%20%3A%20%0ABudget%20indicatif%20%3A%20%0A%0AMerci%20!">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3.3 4c-.3 0-.7.1-1 .5-.3.4-.8 1-.8 1.9 0 1 .7 2 .8 2.1.1.2 1.4 2.2 3.4 3 1.7.7 2.3.6 2.7.6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6 6 0 0 1-1.7-1 6.8 6.8 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>
         Devis par WhatsApp
