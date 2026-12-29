@@ -219,6 +219,9 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
 - Bandeau `.reperes` sous le titre (FR dans `index.html`, EN/ES dans `pages-langues.py`) : la ligne de réouverture
   se masque seule après sa date `data-jusqua` ; les horaires y sont écrits une fois de plus (à changer avec les autres).
   Les pages EN/ES affichent la note Google lue dans `avis.json` (régénérées par `maj-avis-google.py`).
+- Formulaire de groupe `#grpForm` (section traiteur, `#groupe`) : envoi par Formspree (même formulaire que la copie des
+  réservations, 50 envois/mois à partager), réponse attendue avant d'afficher la confirmation ; en cas d'échec, lien
+  WhatsApp prérempli. Pot de miel `_gotcha`. Aucun délai de réponse promis. Pages EN/ES : devis par WhatsApp seulement.
 
 ## Fiestas Latina 2027 (13 déc. 2026)
 

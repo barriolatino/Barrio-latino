@@ -779,19 +779,6 @@
     draw();
 
     /* --- Validation --------------------------------------------------- */
-    function showError(id, msg) {
-      var f = document.getElementById(id);
-      var box = document.getElementById('err-' + id);
-      if (f) f.setAttribute('aria-invalid', 'true');
-      if (box) { box.innerHTML = ICON.alert + '<span>' + msg + '</span>'; box.classList.add('is-shown'); }
-    }
-    function clearError(id) {
-      var f = document.getElementById(id);
-      var box = document.getElementById('err-' + id);
-      if (f) f.removeAttribute('aria-invalid');
-      if (box) { box.classList.remove('is-shown'); box.textContent = ''; }
-    }
-
     ['resName', 'resPhone', 'resPeople'].forEach(function (id) {
       var f = document.getElementById(id);
       if (f) f.addEventListener('input', function () { clearError(id); });
@@ -952,6 +939,103 @@
         if (box) box.hidden = false;
       });
   }
+
+  function showError(id, msg) {
+    var f = document.getElementById(id);
+    var box = document.getElementById('err-' + id);
+    if (f) f.setAttribute('aria-invalid', 'true');
+    if (box) { box.innerHTML = ICON.alert + '<span>' + msg + '</span>'; box.classList.add('is-shown'); }
+  }
+  function clearError(id) {
+    var f = document.getElementById(id);
+    var box = document.getElementById('err-' + id);
+    if (f) f.removeAttribute('aria-invalid');
+    if (box) { box.classList.remove('is-shown'); box.textContent = ''; }
+  }
+
+  /* ======================================================================
+     Demande de groupe (section traiteur) : envoi par Formspree, réponse attendue
+     ====================================================================== */
+  (function groupe() {
+    var form = $('#grpForm');
+    if (!form) return;
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var today = parisNow().iso;
+    $('#grpDate').min = today;
+
+    $$('input,select', form).forEach(function (f) {
+      f.addEventListener('input', function () { clearError(f.id); });
+    });
+    $('#grpPhone').addEventListener('input', function () { clearError('grpEmail'); });
+    $('#grpEmail').addEventListener('input', function () { clearError('grpPhone'); });
+    $('#grpFlex').addEventListener('change', function () { clearError('grpDate'); });
+    $('#grpBudgetType').addEventListener('change', function () { $('#grpBudgetBloc').hidden = !this.value; });
+
+    function lire() {
+      var bad = [];
+      function test(id, ok, msg) { if (ok) clearError(id); else { showError(id, msg); bad.push(id); } }
+      var tel = v('grpPhone'), mail = v('grpEmail'), date = v('grpDate'), flex = v('grpFlex');
+      var type = v('grpBudgetType'), n = parseInt(v('grpPeople'), 10);
+      var montant = parseFloat(v('grpBudget').replace(/[\s€]/g, '').replace(',', '.'));
+
+      test('grpName', v('grpName').length > 1, 'Indiquez votre nom et votre prénom.');
+      if (!tel && !mail) test('grpPhone', false, 'Laissez un téléphone ou un e-mail pour que nous puissions vous répondre.');
+      else test('grpPhone', !tel || /^[0-9+\s().-]{8,}$/.test(tel), 'Numéro de téléphone incomplet.');
+      test('grpEmail', !mail || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail), 'Adresse e-mail incomplète.');
+      test('grpOccasion', v('grpOccasion'), 'Choisissez une occasion.');
+      test('grpPeople', /^\d+$/.test(v('grpPeople')) && n > 0, 'Indiquez un nombre de personnes, même approximatif.');
+      if (!date) test('grpDate', flex === 'Pas encore de date', 'Indiquez une date, ou choisissez « Pas encore de date ».');
+      else test('grpDate', date >= today, 'Cette date est déjà passée.');
+      test('grpBudget', !type || montant > 0, 'Indiquez un montant, ou choisissez « Je ne sais pas encore ».');
+      test('grpOk', $('#grpOk').checked, 'Cochez cette case pour que nous puissions vous recontacter.');
+      if (bad.length) {
+        var f = document.getElementById(bad[0]);
+        f.focus(); f.scrollIntoView({ block: 'center' });
+        return null;
+      }
+      return {
+        nom: v('grpName'), entreprise: v('grpCompany') || 'Non précisée', telephone: tel || 'Non indiqué',
+        email: mail, occasion: v('grpOccasion'), personnes: String(n),
+        date: date ? date.split('-').reverse().join('/') : 'À définir', flexibilite: flex,
+        service: $$('input[name="service"]:checked', form).map(function (c) { return c.value; }).join(', ') || 'À définir ensemble',
+        budget: type ? String(montant).replace('.', ',') + ' € ' + type : 'Ne sait pas encore',
+        precisions: v('grpNote') || 'Aucune'
+      };
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = lire();
+      if (!r) return;
+      var btn = $('#grpSend'), done = $('#grpDone'), fail = $('#grpFail');
+      if (btn.disabled) return;
+      $('#grpWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(
+        'Bonjour Barrio Latino ! Voici ma demande de groupe.\n\nNom : ' + r.nom + '\nEntreprise : ' + r.entreprise +
+        '\nTéléphone : ' + r.telephone + '\nE-mail : ' + (r.email || 'Non indiqué') + '\nOccasion : ' + r.occasion +
+        '\nPersonnes : ' + r.personnes + '\nDate : ' + r.date + ' (' + r.flexibilite + ')\nService : ' + r.service +
+        '\nBudget : ' + r.budget + '\nPrécisions : ' + r.precisions);
+      done.hidden = fail.hidden = true;
+      btn.disabled = true; btn.textContent = 'Envoi en cours…';
+
+      /* Formspree répond à l'adresse du champ « email » et écarte les envois où « _gotcha » est rempli. */
+      var corps = { _subject: 'Demande de groupe — ' + r.occasion + ' — ' + r.nom, _gotcha: v('grpSite') };
+      Object.keys(r).forEach(function (k) { if (r[k]) corps[k] = r[k]; });
+      corps.accord_recontact = 'Oui, pour cette demande seulement';
+
+      fetch('https://formspree.io/f/' + FORMSPREE, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(corps)
+      }).then(function (rep) {
+        if (!rep.ok) throw new Error(rep.status);
+        form.reset(); $('#grpBudgetBloc').hidden = true;
+        done.hidden = false; done.focus();
+      }).catch(function () {
+        fail.hidden = false; fail.focus();
+      }).then(function () {
+        btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+      });
+    });
+  })();
 
   load('menu.json', renderMenu); /* carte déjà écrite dans index.html : rien à afficher en cas d'échec */
   load('avis.json', renderAvis, '#avisFallback');
