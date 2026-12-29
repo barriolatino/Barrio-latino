@@ -11,12 +11,12 @@
     {
       "date": "2027-01-14",
       "titre": "Soirée Chilcano",
-      "description": "La première Fiesta Latina de 2027, autour du chilcano (pisco, ginger ale et citron vert). Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste."
+      "description": "La première Fiesta Latina de 2027, autour du chilcano (pisco, ginger ale et citron vert). Salsa, cumbia et reggaeton, cocktails pour accompagner votre repas et la salle qui se transforme en piste."
     },
     {
       "date": "2027-02-06",
       "titre": "Carnaval et Journée du Pisco Sour",
-      "description": "Le carnaval s’invite au Barrio Latino le jour où le Pérou fête son cocktail national. Pisco sour au comptoir et musique latine jusqu’au bout de la soirée."
+      "description": "Le carnaval s’invite au Barrio Latino le jour où le Pérou fête son cocktail national. Pisco sour pour accompagner votre repas et musique latine jusqu’au bout de la soirée."
     },
     {
       "date": "2027-02-25",
@@ -87,7 +87,7 @@
   "prochain": {
     "titre": "Fiesta Latina",
     "date": "",
-    "description": "Salsa, cumbia et reggaeton, cocktails au comptoir et la salle qui se transforme en piste. La date de la prochaine est annoncée sur notre Instagram.",
+    "description": "Salsa, cumbia et reggaeton, cocktails pour accompagner votre repas et la salle qui se transforme en piste. La date de la prochaine est annoncée sur notre Instagram.",
     "lien": "https://www.instagram.com/barriolatino_fr"
   },
   "recurrents": [
