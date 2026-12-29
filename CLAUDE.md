@@ -8,6 +8,8 @@ GitHub Pages sur la branche `main`, dossier racine, à l'adresse
 
 Commencer par `memory/HANDOFF.md` (état, décisions, tâches, automatisations du site). Mémoire globale commune : `~/.claude/global-memory/` (source `claude-studio/global-memory/`). Commandes : `/resume`, `/handoff`, `/memory-update`, `/automation-status`, `/automation-resume`. Dépôt public : rien de personnel ni de secret dans `memory/`.
 
+@~/.claude/global-memory/TOKENS.md
+
 ## Architecture
 
 Site multi-fichiers sans framework ni étape de compilation : ce qui est dans le
@@ -22,6 +24,15 @@ dépôt est exactement ce qui est servi.
 - `assets/data/{menu,avis,evenements}.json` : les contenus que le
   propriétaire édite lui-même, chargés en `fetch` au runtime.
 - `outils/optimiser-image.sh` : conversion d'une photo en WebP + JPG.
+- `outils/carte-statique.py` : recopie `menu.json` en dur dans `index.html` (carte + JSON-LD
+  `Menu` + lien Uber Eats) pour les moteurs de recherche. **À relancer après chaque
+  modification de `menu.json`** ; `--verifier` échoue si `index.html` est en retard. Le
+  visiteur voit toujours le JSON : `main.js` redessine la carte au chargement.
+- `en/index.html`, `es/index.html` : pages courtes pour les touristes, **écrites par
+  `outils/pages-langues.py`** (textes traduits dans le script, prix lus dans `menu.json` ;
+  relancé automatiquement par `carte-statique.py`). Sélecteur FR · EN · ES dans la
+  navigation, `hreflang` réciproques, `sitemap.xml` avec les trois versions. Changer un
+  horaire, la fermeture des fêtes ou un prix traiteur : le faire aussi dans ce script.
 
 ## Contraintes à ne pas casser
 
@@ -45,8 +56,9 @@ dépôt est exactement ce qui est servi.
 - **`[hidden]` est déclaré `!important`** dans `style.css` : plusieurs
   composants portent `display:flex` ou `display:grid`, qui l'emporterait
   sinon et laisserait visible un élément masqué par le JS.
-- **La note et le nombre d'avis Google sont écrits à six endroits** (`avis.json`,
-  deux `data-note`, deux `data-nb-avis`, meta description, og:description,
+- **La note et le nombre d'avis Google sont écrits à plusieurs endroits** (`avis.json`,
+  trois `data-note`, trois `data-nb-avis` — pastille, bandeau sous le titre, section avis —,
+  meta description, og:description,
   JSON-LD `aggregateRating`). Ne jamais les modifier à la main :
   `python3 outils/maj-avis-google.py --note 4.8 --nombre 299`. Une tâche
   planifiée Claude relève la fiche Google chaque jour, lance ce script et
@@ -58,9 +70,9 @@ dépôt est exactement ce qui est servi.
   ISO), lue par le statut « Ouvert / Fermé » et le calendrier de réservation.
   L'encadré « Horaires des fêtes » (`[data-fetes]` dans `index.html`) se
   masque seul après sa date `data-jusqua` ; le retirer ensuite avec ses
-  règles `.fetes` de `style.css`. Si le samedi 26 décembre 2026 devient
-  fermé : ajouter `'2026-12-26'` à `FERMETURES` et mettre « Fermé » dans
-  l'encadré.
+  règles `.fetes` de `style.css`. Fêtes 2026 : fermé du
+  24 décembre au 2 janvier inclus (décision du 13 déc. 2026), sauf le samedi 26 décembre ouvert midi et soir (décision du 19 déc. 2026), réouverture le 6 janvier ;
+  dates dans `FERMETURES` et `specialOpeningHoursSpecification` du JSON-LD.
 
 ## Animations (mises en ligne le 15 novembre 2026)
 
@@ -82,6 +94,10 @@ Clément met une étoile à l'e-mail quand la réservation est confirmée ; une
 tâche planifiée Claude crée alors l'événement dans Google Agenda et range
 l'e-mail sous le libellé « Agenda ». La page des mentions légales décrit ce
 transfert : la mettre à jour si le mécanisme change.
+
+Depuis le 29 décembre 2026 (accord de Clément), chaque demande est aussi déposée
+dans Barrio Latino OS (constante `OS_RESA` de `main.js`, statut « Demandée », double
+envoi ignoré par l'OS). C'est là que les réservations se confirment et se suivent.
 
 ## Carrousel d'avis (rotation hebdomadaire)
 
@@ -115,15 +131,16 @@ les deux PDF.
   « Notre histoire » le 16 nov. 2026, remplacée par `salle-mur-rose`, la salle sans personne) ; les desserts et la bandeja n'ont pas de
   photo de carte. Onze plats sur trente-six sont illustrés (tequeños ajoutés le 26 nov. 2026).
 
-Déjà réglés : lien Uber Eats, stationnement, accessibilité (dérogation),
+Déjà réglés : lien Uber Eats, stationnement (parking de la cathédrale ; les deux places
+devant sont des places handicapés, à ne pas annoncer), accessibilité (dérogation),
 identité légale (PELISSIER ARANIBAR, SARL, SIREN 989 353 354, cogérance).
 
 ## Galeries et affichage plein écran
 
 Tout conteneur portant `data-galerie` forme un groupe de photos : les flèches
-de la lightbox tournent à l'intérieur du groupe cliqué. Il y en a onze — la
-galerie photos (`.mosaic`), la galerie traiteur (`.traiteur-gallery`) et les
-neuf panneaux de la carte. Ajouter une galerie ne demande aucun code, juste
+de la lightbox tournent à l'intérieur du groupe cliqué. Il y en a douze — la
+galerie photos (`.mosaic`), la galerie traiteur (`.traiteur-gallery`), le flyer
+entreprises (`.flyer-pro`) et les neuf panneaux de la carte. Ajouter une galerie ne demande aucun code, juste
 l'attribut.
 
 Le déclencheur est `[data-galerie] [data-full]`, capté par **délégation sur
@@ -184,3 +201,22 @@ Elle ne passe pas par GitHub Pages : elle se déploie sur Vercel (Root Directory
 - Toute écriture publique passe par `src/lib/products.ts` (historique des prix,
   révisions, texte de recherche) puis `revalidateCatalogue()`.
 - Vérifier avant de pousser : `npm run typecheck && npm run lint && npm run test:e2e`.
+
+## Preuves sociales et FAQ (13 déc. 2026)
+
+- Bandeau `.preuves` sous le titre : note Google (`data-note`, suivi par le script), Petit Futé
+  « Recommandé 2026 », N°1 du top 5 Amérique du Sud d'En Vrai (article de juillet 2021) et la
+  citation de La Montagne. Changer un palmarès = vérifier la source avant.
+- Section `#faq` : le texte visible et le JSON-LD `FAQPage` doivent rester identiques (modifier
+  les deux). La réponse sur les horaires renvoie à l'encadré des fêtes au lieu de dates.
+- Témoignage `.temoignage` (section traiteur, et `pages-langues.py` pour EN/ES) : France Active Auvergne, buffet de Noël du 11 déc. 2026, citation autorisée par écrit le 14 déc. 2026. Ne jamais la reformuler ni y ajouter d’étoiles.
+- Flyer entreprises `.flyer-pro` (section traiteur, 19 déc. 2026) : `assets/img/traiteur/flyer-evenements-entreprises*`, version validée par Clément avec la photo de la soirée Auverboost du 18 déc. (accord de Régis Lachaud). Le flyer est une image : sa note Google n'est pas suivie par `maj-avis-google.py`.
+- Traiteur (13 déc. 2026) : buffet 20 à 30 € par personne, jarre de cocktail 40 € (3 l) ou
+  100 € (8 l). Privatisation : 40 à 50 personnes dans la salle, plus à l'extérieur. Écrit dans `.tarifs` (section traiteur), la FAQ (texte + JSON-LD) et `pages-langues.py`.
+
+## Fiestas Latina 2027 (13 déc. 2026)
+
+Calendrier des 15 soirées dans `assets/data/evenements.json` (clé `fiestas`, dates ISO, `horaire` commun).
+`main.js` affiche seul la prochaine fiesta non passée (date de Paris, jusqu'au soir même) dans l'encart
+`#nextEvent` et dans la carte `recurrents` marquée `"fiesta": true` (« Soirée spéciale »). Après la dernière :
+l'encart reprend `prochain`, la carte affiche « À venir ». Les cartes bachata et karaoké sont fixes.

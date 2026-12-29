@@ -6,7 +6,8 @@ Usage :
 
 Endroits mis à jour (ensemble, sinon le site se contredit) :
 - assets/data/avis.json : "note" et "nombre" (lus au chargement par main.js)
-- index.html : valeurs affichées avant le chargement du JSON (data-note, data-nb-avis),
+- index.html : valeurs affichées avant le chargement du JSON (data-note, data-nb-avis :
+  pastille du haut, bandeau sous le titre, section avis),
   meta description, og:description (aperçu de partage) et JSON-LD aggregateRating (Google).
 
 Ne touche à rien d'autre. Affiche « aucun changement » si les chiffres sont déjà à jour.
@@ -44,8 +45,8 @@ def main():
     avis2 = remplacer(avis2, r'("nombre":\s*)\d+', rf"\g<1>{a.nombre}", 1, "avis.json nombre")
 
     html = INDEX.read_text(encoding="utf-8")
-    h = remplacer(html, r"(<span data-note>)[0-9,]+(</span>)", rf"\g<1>{note_fr}\g<2>", 2, "data-note")
-    h = remplacer(h, r"(<span data-nb-avis>)\d+(</span>)", rf"\g<1>{a.nombre}\g<2>", 2, "data-nb-avis")
+    h = remplacer(html, r"(<span data-note>)[0-9,]+(</span>)", rf"\g<1>{note_fr}\g<2>", 3, "data-note")
+    h = remplacer(h, r"(<span data-nb-avis>)\d+(</span>)", rf"\g<1>{a.nombre}\g<2>", 3, "data-nb-avis")
     h = remplacer(h, r"(Noté )[0-9,]+(/5 sur Google)", rf"\g<1>{note_fr}\g<2>", 1, "meta description")
     h = remplacer(h, r"[0-9,]+(/5 sur Google avec )\d+( avis)", rf"{note_fr}\g<1>{a.nombre}\g<2>", 1, "og:description")
     h = remplacer(h, r'("ratingValue":\s*")[0-9.]+(")', rf"\g<1>{note_en}\g<2>", 1, "JSON-LD ratingValue")

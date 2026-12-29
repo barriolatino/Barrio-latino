@@ -1,37 +1,37 @@
 {
   "_mode_emploi": "Pour modifier les avis : editez ce fichier. \"note\" et \"nombre\" alimentent le bloc de note globale et les donnees structurees SEO. Chaque avis : \"auteur\" (prenom + initiale), \"texte\", \"etoiles\" (1 a 5) et \"local_guide\": true pour afficher le badge.",
   "note": 4.8,
-  "nombre": 302,
+  "nombre": 310,
   "lien_tous_les_avis": "https://maps.app.goo.gl/Qasq3LsifsPPeCmY7",
   "avis": [
     {
-      "auteur": "Maxime T.",
+      "auteur": "Lucas B.",
       "etoiles": 5,
-      "texte": "Les Nachotes c’était une tuerie, je pense je reviendrais ici juste pour manger ça honnêtement.",
+      "texte": "Un sans faute, tout est excellent !!",
       "local_guide": false
     },
     {
-      "auteur": "Katia E.",
+      "auteur": "David C.",
       "etoiles": 5,
-      "texte": "Absolument parfait, ceviche comme au Pérou, l’ambiance au top et le service parfait",
+      "texte": "Excellent Ceviche Péruvien",
       "local_guide": false
     },
     {
-      "auteur": "Alex M.",
+      "auteur": "Zarlak L.",
       "etoiles": 5,
-      "texte": "Une nourriture excellente, une ambiance typique et un patron généreux.",
+      "texte": "Un service est agréable et une cuisine franchement bonne, je recommande !",
       "local_guide": false
     },
     {
-      "auteur": "Michael J.",
+      "auteur": "Penelope",
       "etoiles": 5,
-      "texte": "Expérience au top, personnel motivé, agréable et à l’écoute",
+      "texte": "Salle très originale, dépaysement au niveau culinaire et guacamole exceptionnel.",
       "local_guide": false
     },
     {
-      "auteur": "Christophe M.",
+      "auteur": "Cheryl L.",
       "etoiles": 5,
-      "texte": "Une très belle invitation à un voyage culinaire en Amérique du Sud.",
+      "texte": "La cuisine est absolument excellente, avec de vraies saveurs mexicaines, authentiques et généreuses.",
       "local_guide": false
     }
   ]
