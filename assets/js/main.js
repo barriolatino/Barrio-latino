@@ -10,7 +10,7 @@
   var EMAIL = 'barriolatino.contact@gmail.com';
   /* Copie des réservations vers Gmail (Formspree), lue par Claude pour l'agenda. Vide = désactivé. */
   var FORMSPREE = 'xkjjljal';
-  /* Demandes de réservation déposées dans Barrio Latino OS (statut « Demandée »). Vide = désactivé. */
+  /* Réservations dans Barrio Latino OS : confirmées tout de suite si une table est libre. Vide = désactivé. */
   var OS_RESA = 'https://barrio-latino-os.netlify.app/api/reservations';
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -32,6 +32,7 @@
   var ICON = {
     star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>',
     google: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 12.2c0-.7-.06-1.35-.18-2H12v3.8h5.4a4.7 4.7 0 0 1-2 3.05v2.5h3.2c1.9-1.75 3-4.32 3-7.35z"/><path d="M12 22c2.7 0 4.96-.9 6.6-2.43l-3.2-2.5c-.9.6-2.04.95-3.4.95a5.98 5.98 0 0 1-5.62-4.13H3.06v2.6A9.98 9.98 0 0 0 12 22z"/><path d="M6.38 13.89a6 6 0 0 1 0-3.79V7.5H3.06a10 10 0 0 0 0 9z"/><path d="M12 6.05c1.47 0 2.79.5 3.83 1.5l2.84-2.84A9.95 9.95 0 0 0 12 2a9.98 9.98 0 0 0-8.94 5.5l3.32 2.6A5.98 5.98 0 0 1 12 6.05z"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
     alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>',
     chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -843,14 +844,14 @@
     }
 
     /* Envoi silencieux, après l'ouverture de WhatsApp : un échec ne bloque jamais le client. */
-    function copie(r) {
+    function copie(r, statut) {
       if (!FORMSPREE || !window.fetch) return;
       fetch('https://formspree.io/f/' + FORMSPREE, {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: 'Réservation site — ' + r.nom + ' — ' + r.date,
-          nom: r.nom, personnes: r.personnes, date: r.iso, service: r.creneau,
+          _subject: 'Réservation site (' + statut + ') — ' + r.nom + ' — ' + r.date,
+          statut: statut, nom: r.nom, personnes: r.personnes, date: r.iso, service: r.creneau,
           telephone: r.tel, precisions: r.note
         })
       }).catch(function () {});
@@ -869,15 +870,75 @@
       }).catch(function () {});
     }
 
+    var done = $('#resDone');
+    function lienWa(r) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(typeof r === 'string' ? r : message(r)); }
+
+    /* Texte seulement (jamais de HTML venant de la saisie) ; `r` ajoute le lien WhatsApp prérempli. */
+    function annonce(ok, titre, texte, r) {
+      done.className = 'confirm-note' + (ok ? ' confirm-note--ok' : '');
+      done.innerHTML = ICON[ok ? 'check' : 'alert'];
+      var bloc = el('span');
+      bloc.appendChild(el('b', { text: titre }));
+      bloc.appendChild(document.createTextNode(' ' + texte + ' '));
+      if (r) bloc.appendChild(el('a', { href: lienWa(r), target: '_blank', rel: 'noopener', text: 'Écrire sur WhatsApp au 07\u00a063\u00a092\u00a009\u00a098' }));
+      done.appendChild(bloc);
+      done.hidden = false; done.focus();
+      done.scrollIntoView({ block: 'center' });
+    }
+
+    function resume(r) {
+      return r.nom + ', ' + r.personnes + (r.personnes === '1' ? ' personne' : ' personnes') + ', ' + r.date + ' à ' +
+             r.heure.replace(':', '\u00a0h\u00a0').replace('\u00a000', '') + '.';
+    }
+
+    /* La table n'est annoncée confirmée que si l'OS l'a écrit ; tout autre cas renvoie vers WhatsApp. */
+    function reponse(statut, r) {
+      if (statut === 'confirmee') annonce(true, 'Votre table est confirmée\u00a0!', resume(r) + ' Rendez-vous au 9 rue du Port. Un empêchement ou un changement\u00a0? Prévenez-nous.',
+        'Bonjour Barrio Latino ! Ma table est confirmée : ' + resume(r) + '\n\n');
+      else if (statut === 'a_confirmer') annonce(false, 'Demande reçue, pas encore confirmée.', resume(r) + ' L’équipe doit la vérifier et vous répond au ' + r.tel + '.', r);
+      else if (statut === 'complet') annonce(false, 'Ce service est complet.', 'Votre réservation n’est pas enregistrée. Essayez une autre date ou un autre service, ou écrivez-nous\u00a0: une table peut se libérer.', r);
+      else if (statut === 'ferme') annonce(false, 'Pas de réservation possible à ce moment-là.', 'Nous sommes fermés, ou cette heure est déjà passée. Choisissez un autre créneau du mercredi au samedi, ou écrivez-nous.', r);
+      else annonce(false, 'Nous n’avons pas pu confirmer votre table.', 'Ne la considérez pas comme réservée. Réessayez dans un instant ou envoyez-nous votre demande\u00a0: le message est déjà rempli.', r);
+    }
+
+    var MAILS = { confirmee: 'confirmée', a_confirmer: 'à confirmer', erreur: 'NON ENREGISTRÉE, à vérifier' };
+    var bouton = $('#resSend');
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var r = validate();
+      if (!r || bouton.disabled) return;
+      done.hidden = true;
+      bouton.disabled = true; bouton.textContent = 'Nous cherchons une table…';
+      var stop = window.AbortController ? new AbortController() : null;
+      var minuteur = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+      fetch(OS_RESA, {
+        method: 'POST', mode: 'cors', signal: stop ? stop.signal : undefined,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({
+          nom: r.nom, telephone: r.tel, date: r.iso, heure: r.heure,
+          personnes: r.personnes, precisions: r.note, immediate: true
+        })
+      }).then(function (rep) {
+        if (!rep.ok) throw new Error(rep.status);
+        return rep.json();
+      }).then(function (d) {
+        return d.statut || (d.ok ? 'a_confirmer' : 'erreur');
+      }).catch(function () { return 'erreur'; }).then(function (statut) {
+        clearTimeout(minuteur);
+        bouton.disabled = false; bouton.textContent = 'Réserver ma table';
+        reponse(statut, r);
+        if (MAILS[statut]) copie(r, MAILS[statut]);
+      });
+    });
+
+    $('#resWa').addEventListener('click', function () {
+      var r = validate();
       if (!r) return;
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message(r)), '_blank', 'noopener');
-      copie(r);
+      window.open(lienWa(r), '_blank', 'noopener');
+      copie(r, 'WhatsApp, à confirmer');
       versOS(r);
-      var ok = $('#resDone');
-      if (ok) { ok.hidden = false; ok.focus(); }
+      annonce(false, 'Il reste à envoyer le message dans WhatsApp.', 'Votre table sera confirmée par notre réponse. Si rien ne s’est ouvert, appelez-nous au 09\u00a081\u00a092\u00a040\u00a025.');
     });
 
     $('#resMail').addEventListener('click', function (e) {

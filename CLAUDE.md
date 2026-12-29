@@ -85,19 +85,16 @@ Toutes coupées en mouvement réduit (`prefers-reduced-motion`) ; aucune ne déc
 - **Note « 4,8 » en points** : canvas décoratif posé sur `.rating-big` à l'arrivée dans la section, puis retiré ; le texte `[data-note]` reste dans la page. Il suit donc automatiquement `maj-avis-google.py`.
 - **Vidéo du traiteur** : `assets/video/traiteur-ambiance.mp4` (557 ko, 960×540, sans son, fondus bleu nuit pour boucler), créée à partir de 3 photos de plats sans personne. Chargée par `main.js` seulement à l'écran, jamais en économie de données ni en mouvement réduit ; sinon l'image `traiteur-ambiance.webp` reste. Gianella ne doit jamais apparaître dans une vidéo.
 
-## Réservations → agenda
+## Réservations (confirmation immédiate par Barrio Latino OS)
 
-Le formulaire ouvre WhatsApp et envoie en parallèle une copie à
-barriolatino.contact@gmail.com via Formspree (constante `FORMSPREE` de
-`main.js`, formulaire `xkjjljal`, 50 envois/mois en gratuit ; vide = désactivé).
-Clément met une étoile à l'e-mail quand la réservation est confirmée ; une
-tâche planifiée Claude crée alors l'événement dans Google Agenda et range
-l'e-mail sous le libellé « Agenda ». La page des mentions légales décrit ce
-transfert : la mettre à jour si le mécanisme change.
-
-Depuis le 29 décembre 2026 (accord de Clément), chaque demande est aussi déposée
-dans Barrio Latino OS (constante `OS_RESA` de `main.js`, statut « Demandée », double
-envoi ignoré par l'OS). C'est là que les réservations se confirment et se suivent.
+- « Réserver ma table » envoie à l'OS (`OS_RESA`, `immediate: true`) et **attend** sa réponse : `confirmee` (table
+  attribuée), `a_confirmer` (9 ou plus, tables à réunir), `complet` et `ferme` (rien d'enregistré). Toute erreur ou
+  20 s sans réponse : « pas confirmée », jamais l'inverse. WhatsApp prérempli proposé dans tous les cas.
+- « Demander par WhatsApp » et « par e-mail » : ancien fonctionnement, demande « Demandée » dans l'OS.
+- Copie par e-mail via Formspree (`FORMSPREE`, formulaire `xkjjljal`, 50 envois/mois partagés avec la demande de groupe),
+  sujet avec le statut. La tâche de l'étoile Gmail est arrêtée depuis le 29 déc. 2026 : tout se suit dans l'OS.
+- Fermetures exceptionnelles : `FERMETURES` de `main.js` **et** Réservations → Tables et réglages dans l'OS.
+- La page des mentions légales décrit ces envois : la mettre à jour si le mécanisme change.
 
 ## Carrousel d'avis (rotation hebdomadaire)
 

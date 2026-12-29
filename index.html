@@ -604,7 +604,7 @@
     <div class="head reveal">
       <p class="eyebrow">Réserver</p>
       <h2>Une table pour <span class="brush" style="--brush:#E84FA5"><span>ce soir</span></span> ?</h2>
-      <p class="lead">Remplissez ce formulaire : il prépare votre demande et l’ouvre dans WhatsApp, prête à envoyer. Vous préférez l’e-mail, le téléphone ou Instagram ? C’est juste à côté.</p>
+      <p class="lead">Choisissez votre date et votre heure : si une table est libre, votre réservation est confirmée tout de suite, à l’écran. Vous préférez WhatsApp, l’e-mail, le téléphone ou Instagram ? C’est juste à côté.</p>
     </div>
 
     <div class="res-grid">
@@ -712,19 +712,14 @@
         <div class="form-foot">
           <p class="confirm-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v.01M12 11v5"/></svg>
-            <span>Votre réservation est confirmée après réponse de l’équipe. Une copie de votre demande nous est aussi transmise par e-mail.</span>
+            <span>À partir de 9 personnes, ou si nous devons réunir des tables, l’équipe vous confirme elle-même. Une demande par WhatsApp ou par e-mail est aussi confirmée après notre réponse.</span>
           </p>
           <div class="btn-row">
-            <button class="btn btn--whatsapp" type="submit">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3.3 4c-.3 0-.7.1-1 .5-.3.4-.8 1-.8 1.9 0 1 .7 2 .8 2.1.1.2 1.4 2.2 3.4 3 1.7.7 2.3.6 2.7.6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1a6 6 0 0 1-1.7-1 6.8 6.8 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>
-              Envoyer par WhatsApp
-            </button>
-            <a class="btn btn--ghost" id="resMail" href="mailto:barriolatino.contact@gmail.com">Envoyer par e-mail</a>
+            <button class="btn" type="submit" id="resSend">Réserver ma table</button>
+            <button class="btn btn--ghost" type="button" id="resWa">Demander par WhatsApp</button>
+            <a class="btn btn--ghost" id="resMail" href="mailto:barriolatino.contact@gmail.com">Demander par e-mail</a>
           </div>
-          <p class="confirm-note" id="resDone" tabindex="-1" hidden style="background:rgba(31,110,104,.13);color:#175A55">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            <span>WhatsApp s’est ouvert dans un nouvel onglet : il ne reste plus qu’à envoyer le message. Si rien ne s’est ouvert, appelez-nous au 09 81 92 40 25.</span>
-          </p>
+          <p class="confirm-note" id="resDone" role="status" tabindex="-1" hidden></p>
         </div>
       </form>
 
@@ -854,7 +849,7 @@
       </details>
       <details class="faq-item">
         <summary>Faut-il réserver&#8239;?</summary>
-        <p>C’est recommandé, surtout le vendredi et le samedi soir. Réservation par <a href="#reserver">le formulaire du site</a> (WhatsApp), par téléphone au <a href="tel:+33981924025">09&nbsp;81&nbsp;92&nbsp;40&nbsp;25</a> ou sur Instagram <a href="https://www.instagram.com/barriolatino_fr" target="_blank" rel="noopener">@barriolatino_fr</a>.</p>
+        <p>C’est recommandé, surtout le vendredi et le samedi soir. Avec <a href="#reserver">le formulaire du site</a>, votre table est confirmée tout de suite s’il en reste une. Vous pouvez aussi réserver par téléphone au <a href="tel:+33981924025">09&nbsp;81&nbsp;92&nbsp;40&nbsp;25</a> ou sur Instagram <a href="https://www.instagram.com/barriolatino_fr" target="_blank" rel="noopener">@barriolatino_fr</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Y a-t-il des options végétariennes et sans gluten&#8239;?</summary>
@@ -1057,7 +1052,7 @@
    "name": "Faut-il réserver ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "C’est recommandé, surtout le vendredi et le samedi soir. Réservation par le formulaire du site (WhatsApp), par téléphone au 09 81 92 40 25 ou sur Instagram @barriolatino_fr."
+    "text": "C’est recommandé, surtout le vendredi et le samedi soir. Avec le formulaire du site, votre table est confirmée tout de suite s’il en reste une. Vous pouvez aussi réserver par téléphone au 09 81 92 40 25 ou sur Instagram @barriolatino_fr."
    }
   },
   {
